@@ -1,0 +1,29 @@
+# Publica FOCO en https://josearg0311-sudo.github.io/foco/ cada vez que cambia la rama principal.
+# Deja una copia del sitio en la rama gh-pages, que GitHub Pages reconoce sola.
+name: Publicar FOCO
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dejarlo en la rama gh-pages
+        run: |
+          mkdir sitio
+          git ls-files | grep -v '^\.github/' | xargs -I{} cp --parents {} sitio/
+          touch sitio/.nojekyll
+          cd sitio
+          git init -q -b gh-pages
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "FOCO publicado desde ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
