@@ -1,8 +1,8 @@
 // FOCO: opens without internet and never leaves anyone stuck on an old version.
 // Data sync (JSONBin) always goes straight to the network.
-const CACHE = "foco-v36";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-maskable-192.png", "icon-96.png", "apple-touch-icon.png", "favicon-48.png", "favicon-32.png", "icon.svg"];
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); });
+const CACHE = "foco-v37";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-maskable-192.png", "icon-96.png", "apple-touch-icon.png", "favicon-48.png", "favicon-32.png", "icon.svg", "letra/manrope.woff2", "letra/space-grotesk.woff2"];
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^foco-/.test(k) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
@@ -11,9 +11,12 @@ self.addEventListener("message", (e) => { if (e.data === "skip-waiting") self.sk
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;           // JSONBin, fonts: straight to the network
-  // network first (always the newest version when online), cache when offline; only good answers are cached
-  e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return r; })
-    .catch(() => caches.match(e.request).then((r) => r || caches.match("index.html"))));
+  // the saved copy opens at once, with or without signal; the network copy is fetched behind it and is the one used
+  // next time. When sw.js changes, the "Actualizar" banner appears as always
+  const nav = e.request.mode === "navigate", key = nav ? "index.html" : e.request;
+  const net = fetch(nav ? new Request("index.html", { cache: "no-cache" }) : e.request).then(async (r) => { if (r.ok) { const copy = r.clone(); await (await caches.open(CACHE)).put(key, copy); } return r; });
+  e.waitUntil(net.catch(() => {}));
+  e.respondWith(caches.open(CACHE).then((c) => c.match(key)).then((r) => r || net).catch(() => (nav ? caches.match("index.html").then((r) => r || Response.error()) : Response.error())));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
