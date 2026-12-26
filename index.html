@@ -1030,6 +1030,112 @@ h3 { font-size: 15px; letter-spacing: -.01em; }
 /* hojas con rebote */
 :root[data-theme="agenda"] .sheet.open, :root[data-theme="agenda"] .sheet[open] { transition-timing-function: cubic-bezier(.2,1.1,.3,1.05) !important; }
 @media (prefers-reduced-motion: reduce) { :root[data-theme="agenda"] body::before, :root[data-theme="agenda"] .view > *, :root[data-theme="agenda"] .task, :root[data-theme="agenda"] .dayhead .dayinfo::after, :root[data-theme="agenda"] .ring, :root[data-theme="agenda"] .ring .val, :root[data-theme="agenda"] .dock-plus, :root[data-theme="agenda"] .sec-ic, :root[data-theme="agenda"] .lv-bar i::after, :root[data-theme="agenda"] .dayhead .date::before { animation: none !important; } }
+/* ===== remodelación ===== */
+:root{--sep:color-mix(in srgb,var(--ink) 8%,transparent);--tono:color-mix(in srgb,var(--ink) 6%,transparent)}
+:is(#_,html) .view .task,:is(#_,html) .sch-list .sch,:is(#_,html) .dia-row,:is(#_,html) .dc-row{font-variant-numeric:tabular-nums!important}
+/* cabecera */
+:is(#_,html) .icon-btn,:is(#_,html) .pill-install{border:0!important;background:var(--tono)!important;box-shadow:none!important}
+:is(#_,html) .logo{border-radius:12px!important}
+/* el día: portada limpia, con el reloj y el anillo como protagonistas */
+:is(#_,html) .dayhead{border:0!important;outline:0!important;border-radius:28px!important;padding:22px 20px 18px!important;box-shadow:0 24px 48px -30px #000!important;background:radial-gradient(110% 80% at 100% 0%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--accent) 34%,var(--surface)),var(--surface) 78%)!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:16px 14px!important;align-items:center!important}
+:is(#_,html) .dayhead::before,:is(#_,html) .dayhead::after,:is(#_,html) .dayhead .dayinfo::before,:is(#_,html) .dayhead .dayinfo::after{display:none!important}
+:is(#_,html) .dayhead .dayinfo{grid-column:1!important;grid-row:1!important;position:static!important;justify-items:start!important;display:grid!important;gap:3px!important;text-align:left!important}
+:is(#_,html) .dayhead .ring{grid-column:2!important;grid-row:1!important;width:104px!important;height:104px!important;animation:none!important;box-shadow:none!important;margin:0!important;align-self:start!important}
+:is(#_,html) .dayhead .ring .pn{font-size:27px!important;letter-spacing:-.04em!important}:is(#_,html) .dayhead .ring .pct{font-size:16px!important}
+:is(#_,html) .dayhead .date{text-transform:none!important;letter-spacing:0!important;font-size:14.5px!important;font-weight:600!important;color:var(--amber,#e3ad4f)!important}:is(#_,html) .dayhead .date::before{display:none!important}
+:is(#_,html) .or-clock{font-size:54px!important;line-height:1!important;letter-spacing:-.055em!important;font-weight:600!important;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+:is(#_,html) .dayhead .msg{font-size:15.5px!important;font-weight:500!important;line-height:1.35!important;color:var(--ink)!important;margin-top:5px!important;font-family:var(--font)!important}
+:is(#_,html) .dayhead .pills{display:none!important}
+:is(#_,html) .dayhead .lvl{grid-column:1/-1!important;background:none!important;border:0!important;padding:0!important;margin-top:10px!important;width:100%!important}
+:is(#_,html) .lv-b{background:var(--tono)!important;box-shadow:none!important;border:0!important;color:var(--ink)!important}
+:is(#_,html) .rib-wrap{grid-column:1/-1!important;background:none!important;border:0!important;border-top:1px solid var(--sep)!important;border-radius:0!important;padding:16px 0 0!important;box-shadow:none!important;margin:0!important}
+:is(#_,html) .rib-h b{font-weight:600!important;font-size:14.5px!important}:is(#_,html) .rib-h em{color:var(--muted)!important;font-weight:500!important}
+:is(#_,html) .ribbon{background:rgb(0 0 0 / .22)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+:is(#_,html) .rb-ev{background:var(--ec,var(--accent))!important;box-shadow:none!important;opacity:1!important;filter:none!important;border-radius:7px!important}
+:is(#_,html) .rb-ev.done,:is(#_,html) .rb-ev.past{opacity:.4!important}
+:is(#_,html) .gaps{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;gap:6px!important;margin-inline:-20px!important;padding-inline:20px!important;align-items:center!important}
+:is(#_,html) .gaps::-webkit-scrollbar{display:none!important}
+:is(#_,html) .gaps small{flex:none!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important;color:var(--muted)!important;width:auto!important}
+:is(#_,html) .gap{flex:none!important;border:0!important;background:var(--tono)!important;box-shadow:none!important;font-weight:600!important}
+/* avisos cortos */
+:is(#_,html) .gl{border:0!important;background:var(--surface)!important;box-shadow:none!important}
+:is(#_,html) .gl.bad{background:color-mix(in srgb,var(--red) 16%,var(--surface))!important;color:var(--ink)!important}
+/* bloques */
+:is(#_,html) .view h3{text-transform:none!important;letter-spacing:-.01em!important;font-size:17px!important;font-weight:650!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+:is(#_,html) .view h3.late{color:var(--red)!important}
+:is(#_,html) .view h3 .n{background:none!important;border:0!important;box-shadow:none!important;color:var(--faint)!important;font-weight:600!important;font-size:15px!important;padding:0 0 0 4px!important}
+:is(#_,html) .view h2,:is(#_,html) .view h2 .yr{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important;letter-spacing:-.03em!important}:is(#_,html) .view h2{font-size:27px!important;font-weight:650!important}:is(#_,html) .view h2 .yr{color:var(--muted)!important}
+:is(#_,html) .top3,:is(#_,html) .bento,:is(#_,html) .card,:is(#_,html) .focus-card,:is(#_,html) .pick-btn,:is(#_,html) .mood,:is(#_,html) .lcard,:is(#_,html) .hab-row,:is(#_,html) .hero-date,:is(#_,html) .dia-row,:is(#_,html) .sec-tile{border:0!important;background:var(--surface)!important;box-shadow:none!important;border-radius:22px!important}
+:is(#_,html) .top3::before,:is(#_,html) .bento::before,:is(#_,html) .card::before,:is(#_,html) .lcard::before,:is(#_,html) .hab-row::before,:is(#_,html) .hero-date::before,:is(#_,html) .sec-tile::before,:is(#_,html) .focus-card::before{display:none!important}
+:is(#_,html) .top3 .t3-ic{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;border-radius:50%!important;background:color-mix(in srgb,var(--amber,#e3ad4f) 18%,transparent)!important;color:var(--amber,#e3ad4f)!important}:is(#_,html) .t3-ic svg{width:21px!important;height:21px!important}
+:is(#_,html) .top3.empty .go{background:var(--amber,#e3ad4f)!important;color:#1b1203!important;-webkit-text-fill-color:#1b1203!important;box-shadow:none!important;border:0!important;font-weight:700!important}
+/* tareas: una sola hoja con líneas finas */
+:is(#_,html) .view .tasks{gap:0!important}:is(#_,html) .view .tasks>h3{margin-bottom:8px!important}
+:is(#_,html) .view .task{border:0!important;box-shadow:none!important;border-radius:0!important;background:var(--surface)!important;margin:0!important;padding:13px 8px 13px 14px!important;border-bottom:1px solid var(--sep)!important;position:relative!important}
+:is(#_,html) .view .task::before,:is(#_,html) .view .task::after{display:none!important}
+:is(#_,html) .view :not(.task)+.task,:is(#_,html) .view .task:first-child{border-radius:20px 20px 0 0!important}
+:is(#_,html) .view .task:last-child,:is(#_,html) .view .task:has(+.now-line){border-bottom-color:transparent!important;border-radius:0 0 20px 20px!important}
+:is(#_,html) .view :not(.task)+.task:last-child,:is(#_,html) .view :not(.task)+.task:has(+.now-line),:is(#_,html) .view .task:only-child{border-radius:20px!important}
+:is(#_,html) .view .task:active{background:var(--raise)!important}
+:is(#_,html) .task .t-title{font-weight:600!important;font-size:16px!important;letter-spacing:-.01em!important}:is(#_,html) .task .t-meta{color:var(--muted)!important;font-weight:500!important}
+:is(#_,html) .task .check{border-radius:50%!important;border:1.8px solid color-mix(in srgb,var(--ink) 38%,transparent)!important;background:none!important;box-shadow:none!important}
+:is(#_,html) .task.done .check{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accent-ink)!important}
+:is(#_,html) .now-line{margin-block:12px!important}
+:is(#_,html) .sch-list{background:var(--surface)!important;border-radius:20px!important;overflow:hidden!important;gap:0!important}
+:is(#_,html) .sch{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-bottom:1px solid var(--sep)!important}:is(#_,html) .sch:last-child{border-bottom:0!important}:is(#_,html) .sch::before{display:none!important}
+:is(#_,html) .bento .bl{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:600!important;color:var(--muted)!important}
+:is(#_,html) .nu-t{font-size:20px!important;letter-spacing:-.02em!important;font-weight:650!important}:is(#_,html) .nu-c b{color:var(--accent-hi,var(--accent))!important}
+:is(#_,html) .focus-card .fi{border-radius:50%!important;box-shadow:none!important}
+/* secciones */
+:is(#_,html) .sec-ic{animation:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important;background:color-mix(in srgb,var(--sec) 18%,transparent)!important;color:var(--sec)!important}
+:is(#_,html) .lcard{padding:18px!important;border-radius:24px!important}:is(#_,html) .lcard .e{display:grid!important;place-items:center!important;width:46px!important;height:46px!important;border-radius:50%!important;background:color-mix(in srgb,var(--lc) 20%,transparent)!important;font-size:22px!important}
+:is(#_,html) .lcard .lbar{background:var(--tono)!important;height:5px!important}:is(#_,html) .lcard.add{background:none!important;border:1.5px dashed color-mix(in srgb,var(--ink) 20%,transparent)!important;color:var(--muted)!important}
+:is(#_,html) .hab-ic{border-radius:50%!important;border:0!important;box-shadow:none!important}:is(#_,html) .hab-row{padding:18px!important}
+:is(#_,html) .wd i{border:0!important;border-radius:50%!important;box-shadow:none!important;background:var(--tono)!important;font-weight:600!important}:is(#_,html) .wd.on i{background:var(--hc)!important;color:#06151f!important}
+:is(#_,html) .wd.today i{outline:2px solid color-mix(in srgb,var(--ink) 70%,transparent)!important;outline-offset:2px!important}
+:is(#_,html) .dias-list{background:var(--surface)!important;border-radius:22px!important;overflow:hidden!important;gap:0!important}:is(#_,html) .dia-row{border-radius:0!important;background:none!important;border-bottom:1px solid var(--sep)!important}:is(#_,html) .dia-row:last-child{border-bottom:0!important}
+:is(#_,html) .hero-date small{text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important}:is(#_,html) .hero-date{background:linear-gradient(150deg,color-mix(in srgb,var(--sec) 24%,var(--surface)),var(--surface) 70%)!important;padding:20px!important}:is(#_,html) .hd-e{font-size:30px!important}
+/* agenda: los eventos se ven */
+:is(#_,html) .ag-views{border:0!important;background:var(--surface)!important;box-shadow:none!important;border-radius:16px!important}:is(#_,html) .ag-views button[aria-pressed="true"],:is(#_,html) .ag-views button.on{border-radius:12px!important}
+:is(#_,html) .btn:not(.primary):not(.danger){border:0!important;background:var(--surface)!important;box-shadow:none!important}
+:is(#_,html) .btn.primary{border:0!important;box-shadow:none!important;border-radius:14px!important}:is(#_,html) .btn{border-radius:14px!important}
+:is(#_,html) .cal-nav{border:0!important;background:var(--surface)!important;box-shadow:none!important}
+:is(#_,html) .ag-stats span{border:0!important;background:none!important;padding:0 10px 0 0!important;color:var(--muted)!important;box-shadow:none!important}
+:is(#_,html) .tl{border:0!important;background:none!important}:is(#_,html) .tl-col{border:0!important;border-left:1px solid var(--sep)!important;background-color:transparent!important;border-radius:0!important;box-shadow:none!important}
+:is(#_,html) .ev{background:color-mix(in srgb,var(--ec,var(--accent)) 30%,var(--surface))!important;box-shadow:none!important;border:0!important;border-left:3px solid var(--ec,var(--accent))!important;border-radius:4px 12px 12px 4px!important;color:var(--ink)!important;opacity:1!important;filter:none!important}
+:is(#_,html) .ev.done,:is(#_,html) .ev.past{opacity:.55!important}
+/* escribir y pestañas */
+:is(#_,html) .qa form{border:0!important;background:var(--raise)!important;box-shadow:none!important;border-radius:20px!important}:is(#_,html) .qa .qa-go{border-radius:50%!important;box-shadow:none!important}:is(#_,html) .qa .qa-mic{border:0!important;background:none!important;box-shadow:none!important}
+:is(#_,html) .qa .qa-mic.on{background:var(--red)!important}
+@media (max-width:959px){
+:is(#_,html) .tabs{margin:0!important;border:0!important;border-radius:0!important;border-top:1px solid var(--sep)!important;background:color-mix(in srgb,var(--bg) 94%,var(--ink))!important;box-shadow:none!important;backdrop-filter:none!important;padding:6px 6px max(8px,env(safe-area-inset-bottom,0px))!important}
+:is(#_,html) .tab{background:none!important;box-shadow:none!important;border:0!important;color:var(--faint)!important;font-weight:550!important;filter:none!important}
+:is(#_,html) .tab::after,:is(#_,html) .tab::before{display:none!important}
+:is(#_,html) .tab>svg{box-sizing:content-box!important;padding:4px 17px!important;border-radius:99px!important;filter:none!important}
+:is(#_,html) .tab[aria-current="page"],:is(#_,html) .tab.t-more.on{background:none!important;color:var(--ink)!important}
+:is(#_,html) .tab[aria-current="page"]>svg,:is(#_,html) .tab.t-more.on>svg{background:color-mix(in srgb,var(--accent) 30%,transparent)!important;color:var(--ink)!important}
+:is(#_,html) .tab.dock-plus{width:56px!important;height:52px!important;border-radius:20px!important;margin:0 auto!important;box-shadow:none!important;animation:none!important;color:#fff!important;transform:none!important}:is(#_,html) .tab.dock-plus>svg{padding:0!important}
+:is(#_,html) .hoy-a,:is(#_,html) .hoy-b{display:contents!important}
+}
+@media (min-width:960px){
+:is(#_,html) .tab{border:0!important;box-shadow:none!important;border-radius:16px!important}:is(#_,html) .tab::before,:is(#_,html) .tab::after{display:none!important}:is(#_,html) .tab[aria-current="page"]{background:color-mix(in srgb,var(--accent) 20%,transparent)!important}
+:is(#_,html) .view:has(>.hoy-a){display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-width:1240px!important;gap:22px!important;align-items:start!important}
+:is(#_,html) .hoy-a,:is(#_,html) .hoy-b{display:grid!important;gap:18px!important;align-content:start!important;min-width:0!important}
+:is(#_,html) .view:not(.tlv){max-width:1240px!important}
+:is(#_,html) .hab-list{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))!important;display:grid!important;gap:14px!important}
+:is(#_,html) .dayhead{padding:28px 28px 22px!important}:is(#_,html) .or-clock{font-size:76px!important}:is(#_,html) .dayhead .ring{width:136px!important;height:136px!important}:is(#_,html) .dayhead .ring .pn{font-size:36px!important}
+:is(#_,html) .gaps{margin-inline:0!important;padding-inline:0!important}
+}
+@media (min-width:1200px){:is(#_,html) .view:has(>.hoy-a){grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr)!important}}
+@media (max-width:370px){:is(#_,html) .or-clock{font-size:44px!important}:is(#_,html) .dayhead .ring{width:88px!important;height:88px!important}}
+:root[data-theme="agenda"]:not(#_){--surface:#0f2138;--raise:#162d4a;--raise-2:#1d395c}
+:is(#_,html) .tabs .tab.dock-plus{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 62%,#1f4f88),color-mix(in srgb,var(--accent) 24%,#1f4f88))!important}
+:is(#_,html) .ag-mine svg{width:18px!important;height:18px!important;display:block!important;margin:auto!important}
+:is(#_,html) .bento-grid{grid-template-columns:1fr!important}
+:is(#_,html) .app[data-sec] .tab .badge{top:0!important;box-shadow:0 0 0 2px var(--bg)!important}
+:is(#_,html) .qa form,:is(#_,html) .qa{min-width:0!important}:is(#_,html) .qa #qaIn{min-width:0!important;flex:1 1 0!important;width:0!important}
+@media (max-width:360px){:is(#_,html) .view h2{font-size:22px!important}:is(#_,html) .app{max-width:100vw!important}:is(#_,html) .qa form{gap:4px!important}}
+/* ===== fin remodelación ===== */
 </style>
 </head>
 <body>
@@ -1392,7 +1498,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{a.style.setPr
     const todays = tasks.filter((x) => isTodo(x) && x.due === t && (!x.done || (x.doneAt || "").slice(0, 10) === t)).sort(sortTasks);
     const soon = tasks.filter((x) => isTodo(x) && !x.done && x.due && x.due > t && x.due <= ymd(addDays(d, 3))).sort(sortTasks);
     const nodate = tasks.filter((x) => isTodo(x) && !x.done && !x.due && x.prio).sort(sortTasks);
-    return `<div class="view">
+    return `<div class="view"><div class="hoy-a">
       <div class="dayhead orbit" data-tod="${new Date().getHours() < 6 || new Date().getHours() >= 19 ? "night" : new Date().getHours() < 12 ? "morning" : "afternoon"}"><div class="ring">${ringSvg(S.pct)}<div class="pct"><span><span class="pn">${S.pct}</span>%</span><small>de hoy</small></div></div>
         <div class="dayinfo"><span class="date">${cap1(DAYS[d.getDay()])} ${d.getDate()} de ${MONTHS[d.getMonth()]}</span><b class="or-clock" id="orClock">${clockTxt()}</b><span class="msg">${esc(msg)}</span>
         <div class="pills"><span class="pill t">✓ ${S.tDone}/${S.due.length} tareas</span><span class="pill h">● ${S.hDone}/${S.hs.length} hábitos</span>${S.focus ? `<span class="pill f">⏱ ${S.focus} min foco</span>` : ""}</div>
@@ -1401,6 +1507,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{a.style.setPr
       ${topCard()}
       ${taskBlock("Atrasadas", late, "late").replace('<section class="tasks">', '<section class="tasks" id="secLate">')}
       ${todays.length ? todayBlock(todays) : (!late.length ? `<section class="card empty">No tienes tareas para hoy.<br>Escribe abajo, por ejemplo <b>“comprar pan mañana 8am #compras”</b>.</section>` : "")}
+      </div><div class="hoy-b">
       ${todaySchedule()}
       <div class="bento-grid">${nextUpCard()}${diasCard()}</div>
       ${habits.length ? `<section style="display:grid;gap:10px" id="secHabits"><h3>Hábitos de hoy</h3>${S.hs.length ? `<div class="hab-strip">${S.hs.map(habitBubble).join("")}</div>` : `<p class="muted" style="margin:0;font-size:13.5px">Hoy no toca ningún hábito. Descansa 😌</p>`}</section>`
@@ -1409,7 +1516,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{a.style.setPr
       <div class="duo"><button class="focus-card" type="button" data-focus="1"><span class="fi">${svgI("timer")}</span><span><b>Modo foco</b><small>${S.focus ? `Hoy llevas ${S.focus} min concentrado` : "25 minutos sin distracciones"}</small></span><span class="go">Empezar</span></button><button class="pick-btn" type="button" data-pick="1"><span class="dice">🎲</span>Elige por mí</button></div>
       ${taskBlock("Próximos días", soon)}
       ${taskBlock("Importantes sin fecha", nodate)}
-    </div>`;
+    </div></div>`;
   }
   function viewListas() {
     if (openList && String(openList).startsWith("@")) openList = null;
@@ -1484,7 +1591,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{a.style.setPr
   }
   function topCard() {
     const t = today(), top = tasks.filter((x) => x.top === t && (!x.done || (x.doneAt || "").slice(0, 10) === t)).slice(0, 3);
-    if (!top.length) return `<button type="button" class="top3 empty" data-topsheet="1"><span class="t3-ic">🎯</span><span><b>Lo esencial de hoy</b><small>Elige tus 3 prioridades y enfócate solo en eso</small></span><span class="go">Elegir</span></button>`;
+    if (!top.length) return `<button type="button" class="top3 empty" data-topsheet="1"><span class="t3-ic">${svgI("star")}</span><span><b>Lo esencial de hoy</b><small>Elige tus 3 prioridades y enfócate solo en eso</small></span><span class="go">Elegir</span></button>`;
     const dn = top.filter((x) => x.done).length;
     return `<section class="top3"><div class="t3-h"><b>🎯 Lo esencial de hoy</b><span>${dn}/${top.length}</span><button class="lnk" type="button" data-topsheet="1">Cambiar</button></div>
       ${top.map((x, i) => `<div class="t3-row${x.done ? " done" : ""}"><span class="t3-n">${i + 1}</span><button type="button" class="t3-t" data-edit="${esc(x.id)}">${esc(x.title)}${x.time ? ` <small>${x.time}</small>` : ""}</button><button type="button" class="check" data-toggle="${esc(x.id)}" aria-label="Completar">${svgI("check", 3)}</button></div>`).join("")}</section>`;
@@ -1794,7 +1901,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{a.style.setPr
     const sd = parseYmd(calSel), wk = weekDays(calSel), a = parseYmd(wk[0]), z = parseYmd(wk[6]);
     const title = agView === "dia" ? `${cap1(DAYS[sd.getDay()])} ${sd.getDate()} <span class="yr">de ${MONTHS[sd.getMonth()]}</span>` : agView === "semana" ? `${a.getDate()} ${MONTHS[a.getMonth()].slice(0, 3)} – ${z.getDate()} ${MONTHS[z.getMonth()].slice(0, 3)}` : `${cap1(MONTHS[calMonth.getMonth()])} <span class="yr">${calMonth.getFullYear()}</span>`;
     return `<div class="ag-bar"><div class="ag-views" role="tablist">${[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"]].map(([k, l]) => `<button type="button" role="tab" data-agv="${k}" aria-selected="${agView === k}">${l}</button>`).join("")}</div>
-      <div class="ag-acts"><button class="btn primary ag-new" type="button" data-newev="1">+ Evento</button><button class="btn ag-mine" type="button" data-bulk="1" title="Escribir varios horarios">✍️</button><button class="btn ag-mine" type="button" data-horario="1">🗓 Horario</button></div></div>
+      <div class="ag-acts"><button class="btn primary ag-new" type="button" data-newev="1">+ Evento</button><button class="btn ag-mine" type="button" data-bulk="1" title="Escribir varios horarios" aria-label="Escribir varios horarios">${svgI("listas")}</button><button class="btn ag-mine" type="button" data-horario="1">Horario</button></div></div>
       <div class="cal-head"><h2>${title}</h2><button class="cal-nav" type="button" ${agView === "mes" ? 'data-cal="-1"' : 'data-agnav="-1"'} aria-label="Anterior">${svgI("left")}</button><button class="cal-nav" type="button" ${agView === "mes" ? 'data-cal="0"' : 'data-agnav="0"'} aria-label="Hoy" style="width:auto;padding:0 12px;border-radius:99px;font-weight:800;font-size:13px">Hoy</button><button class="cal-nav" type="button" ${agView === "mes" ? 'data-cal="1"' : 'data-agnav="1"'} aria-label="Siguiente">${svgI("right")}</button></div>`;
   }
   function viewAgenda() {
