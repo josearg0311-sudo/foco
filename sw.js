@@ -1,7 +1,7 @@
 // FOCO: opens without internet and never leaves anyone stuck on an old version.
 // Data sync (JSONBin) always goes straight to the network.
-const CACHE = "foco-v38";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-maskable-192.png", "icon-96.png", "apple-touch-icon.png", "favicon-48.png", "favicon-32.png", "icon.svg", "letra/manrope.woff2", "letra/space-grotesk.woff2"];
+const CACHE = "foco-v39";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192-n3.png", "icon-512-n3.png", "icon-maskable-512-n3.png", "icon-maskable-192-n3.png", "icon-96-n3.png", "apple-touch-icon-n3.png", "favicon-48-n3.png", "favicon-32-n3.png", "icon-n3.svg", "letra/manrope.woff2", "letra/space-grotesk.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^foco-/.test(k) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -11,6 +11,8 @@ self.addEventListener("message", (e) => { if (e.data === "skip-waiting") self.sk
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;           // JSONBin, fonts: straight to the network
+  // the install card (name, logos) always comes from the network, so installing never picks up an old logo
+  if (u.pathname.endsWith("/manifest.webmanifest")) { e.respondWith(fetch(e.request, { cache: "no-cache" }).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); } return r; }).catch(() => caches.match(e.request).then((r) => r || Response.error()))); return; }
   // the saved copy opens at once, with or without signal; the network copy is fetched behind it and is the one used
   // next time. When sw.js changes, the "Actualizar" banner appears as always
   const nav = e.request.mode === "navigate", key = nav ? "index.html" : e.request;

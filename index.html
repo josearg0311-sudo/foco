@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#04101d">
 <meta name="description" content="FOCO: tu día, listas, hábitos, agenda y modo foco.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=76">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=76">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=76">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=76">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48-n3.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32-n3.png">
+<link rel="icon" type="image/svg+xml" href="icon-n3.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-n3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1147,7 +1147,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{a.style.setPr
 
 <div class="app" id="app">
   <header class="top">
-    <img class="logo" src="icon-192.png?v=76" alt="">
+    <img class="logo" src="icon-192-n3.png" alt="">
     <div class="hello"><b id="hello">Hola</b><span><span>FOCO</span><span class="sync" id="sync">Conectando…</span></span></div>
     <button class="pill-install" id="installBtn" type="button" hidden>Instalar</button>
     <button class="icon-btn" id="focusBtn" type="button" aria-label="Modo foco"></button>
@@ -3016,8 +3016,8 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{a.style.setPr
     let man = null;
     try { const l = document.querySelector('link[rel="manifest"]'); const r = await fetch(l.href, { cache: "no-store" }); man = r.ok ? await r.json() : null; } catch (e) {}
     out.push([!!man, man ? "Archivo de app (manifest) encontrado" : "No encuentro manifest.webmanifest: sube a Netlify la CARPETA completa, no solo index.html"]);
-    let icon = false; try { const r = await fetch("icon-192.png", { cache: "no-store" }); icon = r.ok && (r.headers.get("content-type") || "").includes("image"); } catch (e) {}
-    out.push([icon, icon ? "Ícono de la app encontrado" : "No encuentro los íconos (icon-192.png): sube la carpeta completa"]);
+    let icon = false; try { const r = await fetch("icon-192-n3.png", { cache: "no-store" }); icon = r.ok && (r.headers.get("content-type") || "").includes("image"); } catch (e) {}
+    out.push([icon, icon ? "Ícono de la app encontrado" : "No encuentro los íconos (icon-192-n3.png): sube la carpeta completa"]);
     let swOk = false; try { swOk = !!(navigator.serviceWorker && (await navigator.serviceWorker.getRegistration())); } catch (e) {}
     out.push([swOk, swOk ? "Modo sin conexión activo" : "El modo sin conexión aún no se activa (recarga la página una vez)"]);
     return out;
@@ -3069,8 +3069,8 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{a.style.setPr
   async function notify(title, body, tag) {
     let shown = false;
     if ("Notification" in window && Notification.permission === "granted") {
-      try { const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration()); if (reg) { await reg.showNotification(title, { body, tag, icon: "icon-192.png", badge: "favicon-48.png", vibrate: [120, 60, 120] }); shown = true; } } catch (e) {}
-      if (!shown) { try { new Notification(title, { body, tag, icon: "icon-192.png" }); shown = true; } catch (e) {} }
+      try { const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration()); if (reg) { await reg.showNotification(title, { body, tag, icon: "icon-192-n3.png", badge: "favicon-48-n3.png", vibrate: [120, 60, 120] }); shown = true; } } catch (e) {}
+      if (!shown) { try { new Notification(title, { body, tag, icon: "icon-192-n3.png" }); shown = true; } catch (e) {} }
     }
     return shown;
   }
