@@ -1,7 +1,7 @@
 // FOCO: opens without internet and never leaves anyone stuck on an old version.
 // Data sync (JSONBin) always goes straight to the network.
-const CACHE = "foco-v39";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192-n3.png", "icon-512-n3.png", "icon-maskable-512-n3.png", "icon-maskable-192-n3.png", "icon-96-n3.png", "apple-touch-icon-n3.png", "favicon-48-n3.png", "favicon-32-n3.png", "icon-n3.svg", "letra/manrope.woff2", "letra/space-grotesk.woff2"];
+const CACHE = "foco-v40";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192-n4.png", "icon-512-n4.png", "icon-maskable-512-n4.png", "icon-maskable-192-n4.png", "icon-96-n4.png", "apple-touch-icon-n4.png", "favicon-48-n4.png", "favicon-32-n4.png", "icon-n4.svg", "letra/manrope.woff2", "letra/space-grotesk.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^foco-/.test(k) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
