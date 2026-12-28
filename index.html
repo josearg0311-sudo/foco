@@ -1163,6 +1163,34 @@ h3 { font-size: 15px; letter-spacing: -.01em; }
 .smn button:hover{background:var(--raise)}.smn button:focus-visible{outline:2px solid var(--accent)}.smn small{font-size:12.5px;font-weight:600;color:var(--muted)}.smn b{font-size:18px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
 .smn i{display:flex;gap:3px;height:6px;margin-top:3px}.smn i u{width:6px;height:6px;border-radius:50%;background:var(--accent-hi,var(--accent))}.smn i u.e{background:var(--amber,#e3ad4f)}
 .smn .hoy{background:var(--ink);color:var(--bg)}.smn .hoy:hover{background:var(--ink)}.smn .hoy small{color:inherit;opacity:.78}.smn .hoy i u{background:var(--bg)}
+/* ===== v43: día vivo, foco completo, cierre ===== */
+.vivo *,.cie *,#ff *,.cie-c,.vv-gh,.vv-gh *{box-sizing:border-box}.vivo{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}.vv-h{display:flex;align-items:center;justify-content:space-between}.vv-h h3{margin:0}
+.vivo button,.cie-c{font:inherit;color:inherit;cursor:pointer}
+.vv-a{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;border:0;border-radius:18px;padding:16px 18px;background:linear-gradient(140deg,#1f4478,#122a50);color:#fff!important}.vv-a span{min-width:0;flex:1}.vv-a small{display:block;color:#c5d5ea;font-size:13.5px}.vv-a b{display:block;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.vv-a em{font-style:normal;font-weight:700;font-size:22px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.vv-a em small{font-weight:500}.vv-a i{display:block;height:5px;border-radius:5px;margin-top:10px;background:linear-gradient(90deg,#d9b872 var(--p),#ffffff30 var(--p))}.vv-a.foco{background:linear-gradient(140deg,#dcbd7e,#b98f45);color:#231805!important}.vv-a.foco small{color:#3f2e0f}
+.vv-tray{display:grid;gap:8px;padding:12px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}.vv-tray>small{color:var(--muted);font-size:13.5px}
+.vv-t{position:relative;display:flex;align-items:center;gap:6px;background:var(--surface);border-radius:14px;padding:4px 12px 4px 8px;min-height:54px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+.vv-m{all:unset;flex:1;min-width:0;cursor:inherit!important;font:inherit}.vv-m b{display:block;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.vv-m small{display:block;font-size:13px;color:var(--muted)}.vv-m small:empty{display:none}.vv-m:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}.vv-t.late .vv-m small{color:var(--gold,#d9b872)}
+.vivo .check,.vv-gh .check{flex:none;position:static;margin:0}.vv-g6{flex:none;width:12px;height:20px;opacity:.45;background:radial-gradient(circle,currentColor 1.6px,#0000 2px) 0 0/6px 7px}
+.vv-an{justify-self:start;border:0;background:none;color:var(--accent)!important;font-weight:650!important;font-size:14px!important;min-height:44px;padding:0}
+.vv-g{position:relative;border-radius:18px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent)}.vv-hr{position:absolute;left:0;right:0;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding:4px 0 0 10px;font-size:12.5px;color:var(--muted);pointer-events:none;font-variant-numeric:tabular-nums}.vv-hr:first-child{border-top:0}
+.vv-c{position:absolute;inset:0 8px 0 64px;cursor:copy;z-index:2}
+.vv{position:absolute;display:flex;align-items:flex-start;gap:4px;border-radius:12px;padding:7px 10px 7px 8px;overflow:hidden;background:color-mix(in srgb,var(--ec) 26%,var(--surface));border-left:4px solid var(--ec);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.vv.mia{cursor:grab}.vv.fija{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ec) 20%,var(--surface)) 0 9px,color-mix(in srgb,var(--ec) 13%,var(--surface)) 9px 18px);padding-left:12px;cursor:pointer}.vv.sm{align-items:center;padding-block:0}.vv.sm .vv-m{display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden}.vv.sm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vv small{color:color-mix(in srgb,var(--ink) 78%,transparent)}.vv.past:not(.now){opacity:.72}.vv.done{opacity:.55}.vv.done b{text-decoration:line-through}.vv.now{box-shadow:0 0 0 2px var(--ec)}
+.vv-r{position:absolute;left:0;right:0;bottom:0;height:14px;cursor:ns-resize;touch-action:none}.vv-r::after{content:"";position:absolute;left:50%;bottom:4px;width:34px;height:4px;margin-left:-17px;border-radius:4px;background:color-mix(in srgb,var(--ink) 40%,transparent)}
+.vv-now{position:absolute;left:0;right:0;height:2px;background:#d9b872;pointer-events:none;z-index:1;transition:top .6s}.vv-now span{position:absolute;left:4px;top:-11px;background:#d9b872;color:#231805;font-size:12.5px;font-weight:750;border-radius:7px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.vv-n{margin:0;font-size:13.5px;color:var(--muted)}.vv-mv{opacity:.3!important}.vv-hov{box-shadow:inset 0 0 0 2px var(--accent)!important}.vv-on{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.toast{border-radius:18px!important;max-width:calc(100vw - 28px)!important;width:max-content;white-space:normal!important}.toast span{min-width:0;overflow-wrap:anywhere}.toast button{flex:none}
+.vv-gh{position:fixed!important;z-index:9999;pointer-events:none;box-shadow:0 22px 40px -12px #000c!important;margin:0!important;transform:rotate(-1deg)}.vv-gh em{position:absolute;right:8px;top:8px;font-style:normal;font-weight:750;font-size:14px;background:#d9b872;color:#231805;border-radius:8px;padding:2px 8px}.vv-gh em:empty{display:none}
+#ff{position:fixed;inset:0;z-index:9000;background:radial-gradient(120% 80% at 50% 0,#1f4478,#0a1830 62%,#060f20);color:#fff;overflow-y:auto;display:grid;padding:calc(16px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom))}#ff button{font:inherit;color:#fff;cursor:pointer;min-height:48px;border-radius:14px}
+.ff-x{justify-self:start;align-self:start;border:0;background:#ffffff17;padding:0 18px;font-size:15px!important}.ff-c{display:grid;gap:20px;justify-items:center;align-content:center;width:100%;max-width:520px;margin:auto;padding:14px 0}.ff-t{margin:0;font-size:clamp(23px,6vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.ff-r{position:relative;width:min(74vw,320px,44vh);aspect-ratio:1}.ff-r svg{width:100%;height:100%;transform:rotate(-90deg)}.ff-r circle{fill:none;stroke-width:4;stroke-linecap:round}.ff-r .trk{stroke:#ffffff1f}.ff-r .val{stroke:#d9b872;transition:stroke-dashoffset .5s linear}.ff-r>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ff-r b{font-size:clamp(50px,15vw,76px);line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.ff-r small{color:#c5d5ea;font-size:16px;margin-top:6px}#ff.pausa .val{stroke:#8fb0d8}
+.ff-b{display:flex;gap:10px;justify-content:center;width:100%}.ff-b button{flex:1;max-width:150px;border:0;background:#ffffff1c;font-weight:650;font-size:16px!important}#ff .ff-b .p{background:linear-gradient(180deg,#dcbd7e,#c39d56);color:#231805;font-weight:750}
+.ff-m{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.ff-m button{border:1px solid #ffffff2e;background:none;padding:0 15px;min-height:44px!important;font-size:14.5px!important}.ff-m [aria-pressed=true]{background:#ffffff26;border-color:#fff}#ff .ff-d{border:0;background:none;color:#ecd9ae;font-weight:650;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.ff-s{display:grid;gap:6px;width:100%}.ff-s button{display:flex;align-items:center;gap:12px;text-align:left;border:0;background:#ffffff12;padding:8px 14px}.ff-s i{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid #ffffff80;display:grid;place-items:center}.ff-s svg{width:14px;opacity:0}.ff-s [aria-pressed=true]{opacity:.65;text-decoration:line-through}.ff-s [aria-pressed=true] svg{opacity:1}
+.cie{display:grid;gap:12px}.cie-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cie-k div{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-radius:14px;padding:12px}.cie-k b{display:block;font-size:26px;line-height:1.1}.cie-k small,.cie-r small,.cie-m small{font-size:13.5px;color:var(--muted)}.cie-p{margin:2px 0;font-size:15px}
+.cie-r{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}.cie-r span{flex:1;min-width:0}.cie-r b{display:block;overflow-wrap:anywhere}.cie-r select{font:inherit;font-size:16px;color:var(--ink);background:var(--raise);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:12px;min-height:46px;padding:0 10px;max-width:46%}.cie-m{border-radius:14px;background:var(--raise);padding:14px}.cie-m b{display:block}
+.cie-c{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:18px;padding:16px 18px;background:linear-gradient(140deg,#dcbd7e,#b98f45);color:#231805!important}.cie-c span{flex:1}.cie-c b{display:block;font-size:17px}.cie-c small{font-size:14px}.cie-c em{font-style:normal;font-weight:700;background:#231805;color:#f6e6c4;border-radius:12px;padding:12px 16px}
+@media(prefers-reduced-motion:reduce){.vv-now,.ff-r .val{transition:none}.vv-gh{transform:none}}
 /* ===== fin remodelación ===== */
 </style>
 </head>
@@ -1504,8 +1532,8 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     const late = tasks.filter((x) => isTodo(x) && !x.done && x.due && x.due < t).length;
     if (late) out.push(`<button type="button" class="gl bad" data-jump="late"><b>${late}</b> atrasada${late === 1 ? "" : "s"}</button>`);
     const ev = eventsOn(t).filter((e) => !e.done), cur = ev.find((e) => e.s <= nowM && e.e > nowM), nx = ev.find((e) => e.s > nowM);
-    if (cur) out.push(`<button type="button" class="gl live" data-goag="dia"><i></i>Ahora: <b>${esc(cur.title)}</b></button>`);
-    if (nx) out.push(`<button type="button" class="gl" data-goag="dia">Luego: <b>${fromMin(nx.s)} ${esc(nx.title)}</b></button>`);
+    if (cur && view !== "hoy") out.push(`<button type="button" class="gl live" data-goag="dia"><i></i>Ahora: <b>${esc(cur.title)}</b></button>`);
+    if (nx && view !== "hoy") out.push(`<button type="button" class="gl" data-goag="dia">Luego: <b>${fromMin(nx.s)} ${esc(nx.title)}</b></button>`);
     const clash = ev.filter((e) => e.cols > 1 && e.e > nowM).length;
     if (clash) out.push(`<button type="button" class="gl warn" data-goag="dia">⚠ <b>${clash}</b> se cruzan</button>`);
     const hp = habits.filter((h) => isScheduled(h, t) && !doneOn(h, t)).length;
@@ -1538,15 +1566,14 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
       <div class="dayhead orbit" data-tod="${new Date().getHours() < 6 || new Date().getHours() >= 19 ? "night" : new Date().getHours() < 12 ? "morning" : "afternoon"}"><div class="ring">${ringSvg(S.pct)}<div class="pct"><span><span class="pn">${S.pct}</span>%</span><small>de hoy</small></div></div>
         <div class="dayinfo"><span class="date">${cap1(DAYS[d.getDay()])} ${d.getDate()} de ${MONTHS[d.getMonth()]}</span><b class="or-clock" id="orClock">${clockTxt()}</b><span class="msg">${esc(msg)}</span>
         <div class="pills"><span class="pill t">✓ ${S.tDone}/${S.due.length} tareas</span><span class="pill h">● ${S.hDone}/${S.hs.length} hábitos</span>${S.focus ? `<span class="pill f">⏱ ${S.focus} min foco</span>` : ""}</div>
-        ${(() => { const L = xpInfo(); return `<button class="lvl" type="button" data-progress="1" aria-label="Nivel ${L.lvl}, ver tu progreso"><span class="lv-b">Nv ${L.lvl}</span><span class="lv-bar"><i style="width:${L.pct}%"></i></span><span class="lv-t">${esc(L.title)}</span></button>`; })()}</div>${ribbon(t)}</div>
+        ${(() => { const L = xpInfo(); return `<button class="lvl" type="button" data-progress="1" aria-label="Nivel ${L.lvl}, ver tu progreso"><span class="lv-b">Nv ${L.lvl}</span><span class="lv-bar"><i style="width:${L.pct}%"></i></span><span class="lv-t">${esc(L.title)}</span></button>`; })()}</div></div>
       ${semanaTira()}
+      ${cierreCard()}
       ${glance()}
       ${topCard()}
-      ${taskBlock("Atrasadas", late, "late").replace('<section class="tasks">', '<section class="tasks" id="secLate">')}
-      ${todays.length ? todayBlock(todays) : (!late.length ? `<section class="card empty">No tienes tareas para hoy.<br>Escribe abajo, por ejemplo <b>“comprar pan mañana 8am #compras”</b>.</section>` : "")}
+      ${vivoHtml(late)}
       </div><div class="hoy-b">
-      ${todaySchedule()}
-      <div class="bento-grid">${nextUpCard()}${diasCard()}</div>
+      <div class="bento-grid">${diasCard()}</div>
       ${habits.length ? `<section style="display:grid;gap:10px" id="secHabits"><h3>Hábitos de hoy</h3>${S.hs.length ? `<div class="hab-strip">${S.hs.map(habitBubble).join("")}</div>` : `<p class="muted" style="margin:0;font-size:13.5px">Hoy no toca ningún hábito. Descansa 😌</p>`}</section>`
         : `<section class="card"><h3>Empieza un hábito</h3><p class="muted" style="margin:8px 0 10px;font-size:14px">Toca uno para agregarlo, o crea el tuyo.</p><div class="seg">${[["💧", "Tomar agua"], ["📖", "Leer 20 min"], ["🏃", "Ejercicio"], ["🧘", "Meditar"], ["📵", "Sin celular antes de dormir"]].map(([e, n]) => `<button type="button" data-quickhab="${esc(e)}|${esc(n)}">${e} ${esc(n)}</button>`).join("")}<button type="button" data-newhab="1">+ Otro</button></div></section>`}
       ${moodRow()}
@@ -3206,6 +3233,8 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
   const fmtT = (s) => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
   function stopTimerView() { clearInterval(tick); tick = null; }
   function focusSheet() {
+    if (timer.running) return focusFull();
+    if ($("ff")) cierraFull();
     const opts = tasks.filter((x) => isTodo(x) && !x.done && (!x.due || x.due <= ymd(addDays(new Date(), 1)))).sort(sortTasks).slice(0, 6);
     openSheet("Modo foco", `<div class="timer">
       <div class="tring">${(() => { const c = 2 * Math.PI * 44; return `<svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" id="tVal" cx="50" cy="50" r="44" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="0"/></svg>`; })()}<div class="tt"><b id="tTime">${fmtT(timer.left)}</b><small id="tState">${timer.running ? "concentrado…" : "listo"}</small></div></div>
@@ -3243,7 +3272,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     const tk = task && tasks.find((x) => x.id === task || x.id === "t_" + task); if (tk) await store.setTask({ ...tk, fmin: (tk.fmin || 0) + mins });
     if (recovered) { toast(`Tu sesión de ${mins} min terminó mientras FOCO estaba cerrada. Quedó registrada ✓`); return; }
     buzz([200, 100, 200]); confetti(innerWidth / 2, innerHeight / 2, 40);
-    toast(`¡${mins} minutos de foco completados! 🎯`); if ($("tTime")) focusSheet(); else render(true);
+    toast(`¡${mins} minutos de foco completados! 🎯`); if ($("tTime")) { cierraFull(); focusSheet(); } else render(true);
   }
   setInterval(() => { if (timer.running && !$("tTime")) { timer.left = Math.max(0, Math.round((timer.end - Date.now()) / 1000)); if (timer.left === 0) finishFocus(); } }, 1000);
   // a session that was running when the page closed: finished → credit it once; still running → keep going
@@ -3422,6 +3451,125 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     const moved = { ...x, due, time: fromMin(ns), end: len ? fromMin(Math.min(24 * 60 - 1, ns + len)) : x.end };
     toast(`Movida a ${nice(due).toLowerCase()} ${fromMin(ns)}${clashTxt(moved)}`, () => store.setTask({ ...x }));
   });
+  // ======================= v43: el día vivo, foco a pantalla completa y cierre del día =======================
+  const HV = 64; let vvAll = false;
+  const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+  function vivoAhora() {
+    const nowM = nowMin(), ev = eventsOn(today()).filter((e) => !e.done), cur = ev.find((e) => e.s <= nowM && e.e > nowM), nx = ev.find((e) => e.s > nowM);
+    if (timer.running) { const x = tasks.find((y) => y.id === timer.task); return `<button type="button" class="vv-a foco" data-focus="1"><span><small>Estás enfocado</small><b>${esc(x ? x.title : "Sesión de foco")}</b></span><em>${fmtT(Math.max(0, Math.round((timer.end - Date.now()) / 1000)))}</em></button>`; }
+    if (cur) return `<div class="vv-a"><span><small>Ahora</small><b>${esc(cur.title)}</b><i style="--p:${((nowM - cur.s) / (cur.e - cur.s) * 100).toFixed(0)}%"></i></span><em>${durTxt(cur.e - nowM)}<small>quedan</small></em></div>`;
+    if (nx) return `<div class="vv-a"><span><small>${nx.s - nowM > 20 ? "Tienes tiempo libre" : "Prepárate"}</small><b>Sigue ${esc(nx.title)}</b></span><em>${durTxt(nx.s - nowM)}<small>faltan</small></em></div>`;
+    return `<div class="vv-a"><span><small>Ahora</small><b>Nada más con hora por hoy</b></span></div>`;
+  }
+  function vivoHtml(late) {
+    const t = today(), nowM = nowMin(), ev = eventsOn(t), un = ev.filter((e) => e.kind === "t" && !e.done);
+    let h0 = Math.max(0, Math.min(Math.floor(nowM / 60) - 1, 17, ...un.map((e) => Math.floor(e.s / 60)))); const all0 = Math.min(6, h0, ...ev.map((e) => Math.floor(e.s / 60))); if (vvAll) h0 = all0;
+    const antes = ev.filter((e) => e.e <= h0 * 60).length, H = (24 - h0) * HV, tray = [...late, ...tasks.filter((x) => isTodo(x) && x.due === t && !x.done && !x.time).sort(sortTasks)];
+    return `<section class="vivo" id="secLate"><div class="vv-h"><h3>Tu día</h3><button class="lnk" type="button" data-cierre="1">Cerrar el día</button></div><div id="vvA">${vivoAhora()}</div>
+      <div class="vv-tray" data-vvtray="1"><small>${tray.length ? `Sin hora (${tray.length}). Arrástralas a la línea para darles una` : "Todo lo de hoy ya tiene su hora"}</small>${tray.map((x) => { const tarde = x.due < t, L = listOf(x.list); return `<div class="vv-t${tarde ? " late" : ""}" data-vv="${esc(x.id)}"><button type="button" class="check" data-toggle="${esc(x.id)}" aria-label="Completar ${esc(x.title)}">${svgI("check", 3)}</button><button type="button" class="vv-m" data-edit="${esc(x.id)}"><b>${x.prio ? "★ " : ""}${esc(x.title)}</b><small>${[tarde ? "Atrasada, era para " + nice(x.due).toLowerCase() : "", L ? L.name : "", x.dur ? durTxt(x.dur) : ""].filter(Boolean).map(esc).join(" · ")}</small></button><span class="vv-g6" aria-hidden="true"></span></div>`; }).join("")}</div>
+      ${antes || vvAll && all0 < 17 ? `<button type="button" class="vv-an" data-vvall="1">${vvAll ? "Ocultar lo que ya pasó" : `Ver lo de antes (${antes})`}</button>` : ""}
+      <div class="vv-g" data-h0="${h0}" style="height:${H}px;--hv:${HV}px">${Array.from({ length: 24 - h0 }, (_, i) => `<span class="vv-hr" style="top:${i * HV}px">${pad(h0 + i)}:00</span>`).join("")}<div class="vv-c">${ev.filter((e) => e.e > h0 * 60).map((e) => { const s = Math.max(e.s, h0 * 60), ht = Math.max((e.e - s) / 60 * HV - 4, 40), T = e.kind === "t" && !e.cont; return `<div class="vv ${T ? "mia" : "fija"}${e.done ? " done" : ""}${e.e <= nowM ? " past" : ""}${e.s <= nowM && e.e > nowM ? " now" : ""}${ht < 52 ? " sm" : ""}"${T && !e.done ? ` data-vv="${esc(e.id)}"` : ""} style="top:${(s - h0 * 60) / 60 * HV}px;height:${ht}px;left:${e.col / e.cols * 100}%;width:calc(${100 / e.cols}% - 4px);--ec:${e.color}">${T ? `<button type="button" class="check" data-toggle="${esc(e.id)}" aria-label="Completar ${esc(e.title)}">${svgI("check", 3)}</button>` : ""}<button type="button" class="vv-m" ${e.kind === "b" ? `data-blk="${esc(e.id)}" data-bday="${t}"` : `data-ev="${esc(e.id)}"`}><b>${e.prio ? "★ " : ""}${esc(e.title)}</b><small>${fromMin(e.s)}${e.open ? "" : " a " + (e.endTxt || fromMin(e.e))}${e.kind === "b" ? " · horario fijo" : ""}${e.place ? " · " + esc(e.place) : ""}</small></button>${T && !e.done ? `<i class="vv-r" data-vvr="1" aria-hidden="true"></i>` : ""}</div>`; }).join("")}</div>
+      <div class="vv-now" style="top:${((nowM - h0 * 60) / 60 * HV).toFixed(1)}px"><span>${fromMin(nowM)}</span></div></div><p class="vv-n">Toca un espacio libre para agendar. Con el dedo, mantén presionado y arrastra; jala el borde de abajo para alargar.</p></section>`;
+  }
+  setInterval(() => { if (view !== "hoy" || vvd?.on) return; const a = $("vvA"), g = document.querySelector(".vv-g"); if (a) a.innerHTML = vivoAhora(); const n = g && g.querySelector(".vv-now"); if (n) { const m = nowMin(); n.style.top = ((m - g.dataset.h0 * 60) / 60 * HV).toFixed(1) + "px"; n.firstChild.textContent = fromMin(m); } }, 5000);
+  // arrastre con mouse o con el dedo
+  let vvd = null, vvLast = 0;
+  function vvArm() {
+    if (!vvd) return; const d = vvd, r = d.el.getBoundingClientRect(); d.on = true; d.dy = d.y - r.top; d.dx = d.x - r.left; d.h = r.height; buzz(12); lpEnd(); document.body.classList.add("vv-on");
+    if (d.rs) { d.top = r.top; return; }
+    d.g = d.el.cloneNode(true); d.g.removeAttribute("data-vv"); d.g.classList.add("vv-gh"); d.g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${Math.min(r.width, 420, innerWidth * .8)}px;height:${Math.min(r.height, 90)}px;--ec:${d.el.style.getPropertyValue("--ec") || "var(--accent)"}`; d.g.insertAdjacentHTML("beforeend", "<em></em>"); document.body.append(d.g); d.el.classList.add("vv-mv");
+  }
+  function vvSitio() {
+    const d = vvd, y = d.y - Math.min(d.dy, 40), g = document.querySelector(".vv-g"), tr = document.querySelector(".vv-tray"); if (!g) return null; const r = g.getBoundingClientRect(), q = tr.getBoundingClientRect(), h0 = +g.dataset.h0;
+    if (d.y >= q.top && d.y < q.bottom) return { tray: tr, m: null };
+    if (d.y < r.top - 30 || y > r.bottom || d.x < r.left - 20 || d.x > r.right + 20) return null;
+    return { g, m: Math.max(h0 * 60, Math.min(1425, h0 * 60 + Math.round((y - r.top) / HV * 4) * 15)) };
+  }
+  function vvEnd() { if (!vvd) return; clearTimeout(vvd.t); if (vvd.g) vvd.g.remove(); vvd.el.classList.remove("vv-mv"); document.body.classList.remove("vv-on"); document.querySelectorAll(".vv-hov").forEach((x) => x.classList.remove("vv-hov")); vvd = null; }
+  $("main").addEventListener("pointerdown", (e) => {
+    const el = e.target.closest("[data-vv]"); if (!el || e.button || e.target.closest(".check")) return; vvEnd();
+    vvd = { el, id: el.dataset.vv, rs: !!e.target.closest("[data-vvr]"), x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, pid: e.pointerId, mouse: e.pointerType === "mouse" };
+    if (!vvd.mouse) vvd.t = setTimeout(vvArm, vvd.rs ? 120 : 300);
+  });
+  window.addEventListener("pointermove", (e) => {
+    const d = vvd; if (!d || e.pointerId !== d.pid) return; d.x = e.clientX; d.y = e.clientY;
+    if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 6) return; if (d.mouse) vvArm(); else return vvEnd(); }
+    const mn = $("main"); if (d.y > innerHeight - 130) mn.scrollTop += 9; else if (d.y < 110) mn.scrollTop -= 9;
+    if (d.rs) { const h = Math.max(16, Math.round((d.y - d.el.getBoundingClientRect().top) / HV * 4) * 16); d.min = h / 16 * 15; d.el.style.height = h - 4 + "px"; const x = tasks.find((y) => y.id === d.id), sm = d.el.querySelector("small"); if (x && sm) sm.textContent = `${x.time} a ${fromMin(Math.min(1439, toMin(x.time) + d.min))}`; return; }
+    d.g.style.left = Math.max(6, Math.min(innerWidth - d.g.offsetWidth - 6, d.x - Math.min(d.dx, 200))) + "px"; d.g.style.top = d.y - Math.min(d.dy, 40) + "px"; const z = vvSitio();
+    document.querySelectorAll(".vv-hov").forEach((x) => x.classList.remove("vv-hov")); if (z) (z.tray || z.g).classList.add("vv-hov"); d.g.querySelector("em").textContent = !z ? "" : z.m == null ? "Sin hora" : fromMin(z.m);
+  });
+  document.addEventListener("touchmove", (e) => { if (vvd?.on || evDrag?.touch) e.preventDefault(); }, { passive: false });
+  window.addEventListener("pointercancel", () => { vvEnd(); });
+  window.addEventListener("pointerup", async () => {
+    const d = vvd; if (!d) return; if (!d.on) return vvEnd(); const z = d.rs ? null : vvSitio(); vvLast = Date.now(); vvEnd();
+    const x = tasks.find((y) => y.id === d.id); if (!x) return render(true); let n = null, txt = "";
+    if (d.rs) { if (d.min) { n = { ...x, end: fromMin(Math.min(1439, toMin(x.time) + d.min)) }; txt = `«${x.title}» dura ${durTxt(d.min)}`; } }
+    else if (z && z.m == null) { if (x.time) { n = { ...x, time: null, end: null, dur: x.end ? Math.max(15, toMin(x.end) - toMin(x.time)) : x.dur }; txt = `«${x.title}» quedó sin hora`; } }
+    else if (z) { const len = x.time && x.end ? toMin(x.end) - toMin(x.time) : !x.time && x.dur ? x.dur : 0; if (x.time !== fromMin(z.m) || x.due !== today()) { n = { ...x, due: today(), time: fromMin(z.m), end: len > 0 ? fromMin(Math.min(1439, z.m + len)) : null }; txt = `«${x.title}» a las ${fromMin(z.m)}${clashTxt(n)}`; } }
+    if (!n) return render(true); buzz(10); blip("soft"); await store.setTask(n); toast(txt, () => store.setTask({ ...x }));
+  });
+  document.addEventListener("contextmenu", (e) => { if (vvd || e.target.closest?.("[data-vv]") && matchMedia("(pointer:coarse)").matches) e.preventDefault(); });
+  document.addEventListener("click", (e) => {
+    if (Date.now() - vvLast < 350) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    const c = e.target.classList?.contains("vv-c") ? e.target : null; if (c) { const m = +c.parentNode.dataset.h0 * 60 + Math.floor((e.clientY - c.getBoundingClientRect().top) / HV * 2) * 30; buzz(6); return eventSheet({ due: today(), time: fromMin(m), end: fromMin(Math.min(1439, m + 60)) }); }
+    const b = e.target.closest?.("[data-cierre],[data-vvall]"); if (!b) return; if (b.dataset.cierre) return cierreSheet(); vvAll = !vvAll; render(true);
+  }, true);
+  // en la Agenda, el mismo gesto con el dedo
+  let evT = null;
+  $("main").addEventListener("pointerdown", (e) => { const el = e.target.closest(".ev.tsk"); if (!el || e.pointerType === "mouse") return; const x = e.clientX, y = e.clientY; clearTimeout(evT); evT = setTimeout(() => { evDrag = { el, id: el.dataset.ev, x, y, moved: false, touch: true }; buzz(12); el.classList.add("dragging"); }, 320); });
+  $("main").addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse" && !evDrag) clearTimeout(evT); }); window.addEventListener("pointerup", () => clearTimeout(evT)); window.addEventListener("pointercancel", () => { clearTimeout(evT); if (evDrag?.touch) { evDrag = null; render(true); } });
+  // ---- foco a pantalla completa ----
+  function cierraFull() { const f = $("ff"); if (!f) return; stopTimerView(); f.remove(); document.removeEventListener("keydown", ffKey, true); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+  const ffKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); cierraFull(); render(true); } };
+  function focusFull() {
+    const ya = $("ff"); if (!$("sheet").hidden) { closeSheet(); $("sheetBody").innerHTML = ""; } stopTimerView();
+    const x = tasks.find((y) => y.id === timer.task), c = 2 * Math.PI * 44, f = ya || document.createElement("div"); f.id = "ff"; f.className = timer.running ? "" : "pausa"; f.setAttribute("role", "dialog"); f.setAttribute("aria-label", "Modo foco");
+    f.innerHTML = `<button type="button" class="ff-x" data-ff="min">Volver a mi día</button><div class="ff-c"><p class="ff-t">${esc(x ? x.title : "Solo tú y esto")}</p>
+      <div class="ff-r"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" id="tVal" cx="50" cy="50" r="44" stroke-dasharray="${c.toFixed(1)}"/></svg><div><b id="tTime"></b><small id="tState"></small></div></div>
+      ${x && (x.sub || []).length ? `<div class="ff-s">${x.sub.map((s, i) => `<button type="button" data-ffs="${i}" aria-pressed="${!!s.d}"><i>${svgI("check", 3)}</i>${esc(s.t || s.title || "")}</button>`).join("")}</div>` : ""}
+      <div class="ff-b"><button type="button" data-ff="mas">+5 min</button><button type="button" class="p" data-ff="go">${timer.running ? "Pausar" : "Seguir"}</button><button type="button" data-ff="fin">Terminar</button></div>
+      <div class="ff-m" role="group" aria-label="Sonido">${[["", "Silencio"], ["lluvia", "Lluvia"], ["olas", "Olas"], ["marron", "Suave"]].map(([k, l]) => `<button type="button" data-ffa="${k}" aria-pressed="${timer.sound === k}">${l}</button>`).join("")}</div>
+      ${x && !x.done ? `<button type="button" class="ff-d" data-ff="hecha">Ya terminé esta tarea</button>` : ""}</div>`;
+    if (!ya) { document.body.append(f); document.addEventListener("keydown", ffKey, true); f.addEventListener("click", ffClick); if (matchMedia("(pointer:coarse)").matches && f.requestFullscreen) f.requestFullscreen().catch(() => {}); f.querySelector(".p").focus({ preventScroll: true }); }
+    if (timer.running) wakeOn(); paint(); tick = setInterval(paint, 500);
+  }
+  async function terminaFoco() {
+    const seg = timer.mins * 60 - (timer.running ? Math.max(0, Math.round((timer.end - Date.now()) / 1000)) : timer.left), m = Math.floor(seg / 60), sid = timer.sid, task = timer.task;
+    timer.running = false; ambStop(); wakeOff(); timer.left = timer.mins * 60; timer.sid = ""; saveTimer(); cierraFull();
+    if (m > 0 && !(sid && ls.get("foco-timer-last", "") === sid)) { if (sid) ls.set("foco-timer-last", sid); const t = today(); await store.setFocus({ ...focusLog, [t]: (focusLog[t] || 0) + m }); const k = task && tasks.find((y) => y.id === task); if (k) await store.setTask({ ...k, fmin: (k.fmin || 0) + m }); toast(`Guardé ${m} min de foco`); } else toast("Sesión cerrada");
+    render(true);
+  }
+  async function ffClick(e) {
+    const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+    if (d.ffa != null) { timer.sound = d.ffa; ls.set("foco-amb", d.ffa); if (timer.running && d.ffa) ambStart(d.ffa); else ambStop(); return focusFull(); }
+    if (d.ffs) { const x = tasks.find((y) => y.id === timer.task); if (!x) return; b.setAttribute("aria-pressed", String(!x.sub[+d.ffs].d)); buzz(8); return store.setTask({ ...x, sub: x.sub.map((s, i) => i === +d.ffs ? { ...s, d: !s.d } : s) }); }
+    if (d.ff === "min") { cierraFull(); return render(true); }
+    if (d.ff === "mas") { timer.mins += 5; if (timer.running) timer.end += 3e5; timer.left += 300; saveTimer(); buzz(8); return paint(); }
+    if (d.ff === "go") { if (timer.running) { timer.running = false; timer.left = Math.max(0, Math.round((timer.end - Date.now()) / 1000)); ambStop(); wakeOff(); } else { timer.running = true; timer.end = Date.now() + timer.left * 1000; ambStart(timer.sound); wakeOn(); } saveTimer(); buzz(15); return focusFull(); }
+    if (d.ff === "fin") return terminaFoco();
+    if (d.ff === "hecha") { const id = timer.task; await terminaFoco(); if (id) toggleTask(id, null); }
+  }
+  // ---- cierre del día: lo pendiente se acomoda en los días con más espacio ----
+  function repartir(l) {
+    const dias = Array.from({ length: 6 }, (_, i) => { const k = ymd(addDays(new Date(), i + 1)); return { k, n: busyInfo(k).busy / 60 + tasks.filter((x) => isTodo(x) && x.due === k && !x.done && !x.time).length * .75 + (i ? i * .6 : 0) }; });
+    const o = {}; for (const x of [...l].sort(sortTasks)) { const d = x.prio || x.urg ? dias[0] : dias.reduce((a, b) => (b.n < a.n ? b : a)); o[x.id] = d.k; d.n += (x.dur || 45) / 60; } return o;
+  }
+  function cierreSheet() {
+    const t = today(), nowM = nowMin(), L = tasks.filter((x) => isTodo(x) && !x.done && x.due && (x.due < t || x.due === t && (!x.time || toMin(x.end || x.time) <= nowM))).sort(sortTasks), S = todayStats(), P = repartir(L), man = ymd(addDays(new Date(), 1)), evM = eventsOn(man), dT = (k) => k === t ? "Se queda hoy" : k === "" ? "Sin fecha" : k === "ok" ? "Ya la hice" : k === man ? "Mañana" : `${cap1(DAYS[parseYmd(k).getDay()])} ${parseYmd(k).getDate()}`;
+    const op = [t, ...Array.from({ length: 6 }, (_, i) => ymd(addDays(new Date(), i + 1))), "", "ok"];
+    openSheet("Cerrar el día", `<div class="cie"><div class="cie-k"><div><b>${S.tDone}</b><small>${S.tDone === 1 ? "tarea hecha" : "tareas hechas"}</small></div><div><b>${S.hDone}/${S.hs.length}</b><small>hábitos</small></div><div><b>${S.focus || 0}</b><small>min de foco</small></div></div>
+      ${L.length ? `<p class="cie-p">${L.length === 1 ? "Quedó 1 pendiente. Te propongo dónde ponerlo" : `Quedaron ${L.length} pendientes. Te propongo dónde ponerlos`} según el espacio que tienes. Cambia lo que quieras.</p>${L.map((x) => `<label class="cie-r"><span><b>${esc(x.title)}</b><small>${x.due < t ? "Atrasada" : x.time ? "Era a las " + x.time : "De hoy"}</small></span><select data-cie="${esc(x.id)}" aria-label="Dónde pongo ${esc(x.title)}">${op.map((k) => `<option value="${k}"${k === P[x.id] ? " selected" : ""}>${esc(dT(k))}</option>`).join("")}</select></label>`).join("")}` : `<p class="cie-p">No quedó nada pendiente. Buen trabajo.</p>`}
+      <div class="cie-m"><small>Mañana te espera</small><b>${evM.length ? `${evM.length} ${evM.length === 1 ? "cosa" : "cosas"} con hora, la primera a las ${fromMin(evM[0].s)}: ${esc(evM[0].title)}` : "Una mañana sin citas"}</b></div>
+      <button class="btn primary" type="button" id="cieOk" style="width:100%">${L.length ? "Acomodar y cerrar el día" : "Cerrar el día"}</button></div>`, () => {
+      $("cieOk").onclick = async () => {
+        $("cieOk").disabled = true; const R = [...$("sheetBody").querySelectorAll("[data-cie]")].map((s) => [tasks.find((x) => x.id === s.dataset.cie), s.value]).filter(([x, v]) => x && v !== x.due), old = R.filter((r) => r[1] !== "ok").map(([x]) => ({ ...x })); ls.set("foco-cierre", t); closeSheet();
+        for (const [x, v] of R) { if (v === "ok") await toggleTask(x.id, null); else await store.setTask({ ...x, due: v || null, top: null, ...(v ? {} : { time: null, end: null }) }); }
+        buzz([20, 40, 20]); blip("party"); toast(old.length ? `Listo, moví ${old.length} ${old.length === 1 ? "pendiente" : "pendientes"}. A descansar` : "Día cerrado. A descansar", old.length ? async () => { for (const x of old) await store.setTask(x); } : null, 6000); render(true);
+      };
+    });
+  }
+  const cierreCard = () => (new Date().getHours() >= 18 && ls.get("foco-cierre", "") !== today() ? `<button type="button" class="cie-c" data-cierre="1"><span><b>¿Cerramos el día?</b><small>Reviso lo que quedó y lo acomodo en tus próximos días</small></span><em>Cerrar</em></button>` : "");
   // long-press (or right click) on a task = quick actions menu
   let lp = null, lpFired = false;
   $("main").addEventListener("pointerdown", (e) => {
