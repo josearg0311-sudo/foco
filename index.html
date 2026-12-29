@@ -1248,7 +1248,6 @@ h3 { font-size: 15px; letter-spacing: -.01em; }
 :is(#_#_,html) .fila b{display:block!important;font-size:15.5px!important}
 :is(#_#_,html) .fila small{color:var(--muted)!important;font-size:13px!important}
 :is(#_#_,html) .fila svg{width:20px!important;height:20px!important}
-:is(#_#_,html) .sheet .actions:last-child{position:sticky!important;bottom:0!important;z-index:3!important;background:var(--sb,var(--surface))!important;padding:10px 0 4px!important;box-shadow:0 40px 0 var(--sb,var(--surface))!important}
 :is(#_#_,html) .sheet .seg{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;overflow:visible!important;gap:8px!important}
 :is(#_#_,html) .card .seg{background:none!important;border:0!important;box-shadow:none!important}
 :is(#_#_,html) .sheet .seg button{min-height:40px!important}
@@ -1275,6 +1274,66 @@ h3 { font-size: 15px; letter-spacing: -.01em; }
 }
 
 :root[data-theme="agenda"]{--sb:#081728}
+/* v55 correcciones */
+:is(#_#_,html) #main{scroll-behavior:auto!important}
+:is(#_#_,html) .sheet .actions{position:static!important;box-shadow:none!important;background:none!important;padding:0!important}
+:is(#_#_,html) #sheetBody>.actions:last-child{position:sticky!important;bottom:0!important;z-index:3!important;background:var(--sb,var(--surface))!important;padding:10px 0 4px!important;box-shadow:0 40px 0 var(--sb,var(--surface))!important}
+:is(#_#_,html) .pal-quick{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+:is(#_#_,html) .pal-quick button{width:auto!important;min-width:0!important;max-width:none!important;padding-inline:4px!important}
+:is(#_#_,html) .sheet .sheet-sub{margin:20px 0 10px!important}
+:is(#_#_,html) .wk-kpis+.wk-kpis{margin-top:8px!important}
+:is(#_#_,html) .wk-kpis:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:is(#_#_,html) .archivo{display:grid!important;place-items:center!important;position:relative!important;overflow:hidden!important;cursor:pointer!important}
+:is(#_#_,html) .archivo input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer!important}
+:is(#_#_,html) .task.done{opacity:.72!important}
+:is(#_#_,html) .day.other{opacity:.62!important}
+:is(#_#_,html) .bcol[data-col="done"] .bcard{opacity:.8!important}
+:is(#_#_,html) .bdg.lock{opacity:.8!important;filter:none!important}
+:is(#_#_,html) .bdg.lock .e{opacity:.45!important;filter:grayscale(1)!important}
+:is(#_#_,html) .day .pv{color:var(--ink)!important}
+:is(#_#_,html) .day.past .pv{opacity:.85!important}
+:is(#_#_,html) .day.sel .pv{color:var(--accent-ink)!important}
+:is(#_#_,html) .day{overflow:hidden!important}
+:is(#_#_,html) .t3-t{min-height:40px!important}
+:is(#_#_,html) .lnk{min-height:36px!important}
+:is(#_#_,html) .linkish{min-height:36px!important}
+:is(#_#_,html) .back,:is(#_#_,html) .done-toggle{min-height:42px!important}
+:is(#_#_,html) .bcard button:not(.bc-t){min-width:44px!important;min-height:36px!important}
+:is(#_#_,html) .bc-t{min-height:36px!important}
+:is(#_#_,html) .lvl{min-height:32px!important}
+:is(#_#_,html) kbd{font-size:12px!important}
+:is(#_#_,html) .tgl{position:relative!important}
+:is(#_#_,html) .tgl::before{content:""!important;position:absolute!important;inset:-9px!important;background:none!important;width:auto!important;height:auto!important}
+:is(#_#_,html) .filab{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto!important;gap:11px!important;align-items:center!important;width:100%!important;padding:11px 40px 11px 0!important;background:none!important;border:0!important;color:var(--ink)!important;text-align:left!important;font-family:var(--font)!important;cursor:pointer!important}
+:is(#_#_,html) .filab>i{width:4px!important;height:30px!important;border-radius:4px!important;background:var(--ec)!important;justify-self:center!important}
+:is(#_#_,html) .filab b{display:block!important;font-size:16px!important;font-weight:600!important}
+:is(#_#_,html) .filab span small{font-size:13px!important;color:var(--muted)!important;font-weight:500!important}
+:is(#_#_,html) .filab .t-hr small{font-size:12.5px!important}
+:is(#_#_,html) .caja>*+.filab,:is(#_#_,html) .caja .filab+.task{border-top:1px solid var(--sep)!important}
+:is(#_#_,html) .tl-wrap.wk .tl-now span{display:none!important}
+:is(#_#_,html) .lc-t small{overflow-wrap:anywhere!important}
+:is(#_#_,html) .t-meta .tag{display:block!important;min-width:0!important}
+:is(#_#_,html) .t-meta .tag i{display:inline-block!important;margin-right:5px!important;vertical-align:1px!important}
+:is(#_#_,html) .t-body{overflow:hidden!important}
+@media (min-width:960px){
+:is(#_#_,html) .tabs .tab .badge{position:static!important;grid-column:3!important;grid-row:1/span 2!important;align-self:center!important;justify-self:end!important;margin:0!important;box-shadow:none!important}
+:is(#_#_,html) .tabs .tab{grid-template-columns:auto minmax(0,1fr) auto!important}
+:is(#_#_,html) .cal .day{height:auto!important;min-height:96px!important}
+}
+@media (max-width:340px){
+:is(#_#_,html) .hello b{font-size:15px!important}
+:is(#_#_,html) .lcard{grid-template-columns:32px minmax(0,1fr)!important;gap:8px!important;padding:12px 10px!important}
+:is(#_#_,html) .lcard>.e{width:32px!important;height:32px!important;font-size:16px!important}
+:is(#_#_,html) .lc-t b{font-size:14.5px!important}
+:is(#_#_,html) .lc-t small{font-size:12px!important;white-space:nowrap!important}
+:is(#_#_,html) .lhead:has(.lring) h2{font-size:19px!important}
+:is(#_#_,html) .qa input{font-size:15px!important}
+:is(#_#_,html) .dayhead .date{font-size:13.5px!important}
+}
+:is(#_#_#_,:root:not([data-theme="agenda"]):not([data-theme="eclipse"])) .btn.primary,:is(#_#_#_,:root:not([data-theme="agenda"]):not([data-theme="eclipse"])) .t3-n,:is(#_#_#_,:root:not([data-theme="agenda"]):not([data-theme="eclipse"])) .rb-ev span,:is(#_#_#_,:root:not([data-theme="agenda"]):not([data-theme="eclipse"])) .pal-quick .on,:is(#_#_#_,:root:not([data-theme="agenda"]):not([data-theme="eclipse"])) [aria-pressed="true"].wq,:is(#_#_#_,:root:not([data-theme="agenda"]):not([data-theme="eclipse"])) .wq.on{color:var(--accent-ink)!important;text-shadow:none!important}
+:is(#_#_,html) .t-body{min-width:0!important;grid-template-columns:minmax(0,1fr)!important}
+:is(#_#_,html) .t-body>*{min-width:0!important;max-width:100%!important}
+:is(#_#_,html) .t-meta .tag{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}
 </style>
 </head>
 <body>
@@ -1466,6 +1525,10 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
       else if (h2 * 60 + mi2 === h1 * 60 + mi1) bad("La hora de inicio y fin son iguales");
       else { out.time = `${pad(h1)}:${pad(mi1)}`; out.end = `${pad(h2)}:${pad(mi2)}`; if (h2 * 60 + mi2 < h1 * 60 + mi1) out.night = true; }
     }); }
+    take(/\s(?:en|dentro\s+de)\s+(media\s+hora|una?\s+hora(?:\s+y\s+media)?|(\d+(?:[.,]5)?)\s*(h|hrs?|horas?|min|mins|minutos?))(?=\s)/i, (m) => {
+      const v = norm(m[1]), n = m[2] ? parseFloat(m[2].replace(",", ".")) : 0, k = v.startsWith("media") ? 30 : !m[2] ? (/media/.test(v) ? 90 : 60) : /^m/i.test(m[3]) ? n : n * 60;
+      if (out.time || k <= 0 || k > 2880) return; const z = new Date(now.getTime() + k * 6e4); out.time = `${pad(z.getHours())}:${pad(z.getMinutes())}`; out.due = ymd(z);
+    });
     take(/\s(?:por|durante|dura|que dura)\s+(\d+(?:[.,]5)?)\s*(h|hr|hrs|hora|horas|min|mins|minutos)(?=\s)/i, (m) => { const n = parseFloat(m[1].replace(",", ".")); out.dur = /^m/i.test(m[2]) ? Math.round(n) : Math.round(n * 60); });
     if (!out.dur) take(/\s(?:por|durante|dura|que dura)\s+(media\s+hora|una\s+hora\s+y\s+media|una\s+hora|1h30|1\s*h\s*30)(?=\s)/i, (m) => { const v = norm(m[1]); out.dur = v.startsWith("media") ? 30 : /y media/.test(v) ? 90 : v.startsWith("una") ? 60 : 90; });
     if (!out.dur) take(/\s(?:por|durante|dura|que dura)\s+(un|una|dos|tres|cuatro|cinco|seis|siete|ocho)\s+(horas?|minutos?)(\s+y\s+media)?(?=\s)/i, (m) => { const N = { un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8 }[norm(m[1])]; out.dur = /^h/i.test(m[2]) ? N * 60 + (m[3] ? 30 : 0) : N; });
@@ -1794,7 +1857,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
   function topSheet() {
     const t = today(), w = ymd(addDays(new Date(), 3));
     const cand = tasks.filter((x) => !x.done && (x.top === t || !x.due || x.due <= w)).sort((a, b) => (b.top === t) - (a.top === t) || sortTasks(a, b)).slice(0, 30);
-    openSheet("Lo esencial de hoy", `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Marca hasta 3. Aparecen arriba en Hoy y se sincronizan con tus otros dispositivos.</p>
+    openSheet("Lo esencial de hoy", `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Marca hasta 3. Las verás en Hoy y se sincronizan con tus otros dispositivos.</p>
       <div class="t3-pick">${cand.map((x) => `<button type="button" class="t3-opt" data-toptoggle="${esc(x.id)}" aria-pressed="${x.top === t}"><span class="ck">${svgI("check", 3)}</span><span><b>${esc(x.title)}</b><small>${[x.due ? nice(x.due) : "Sin fecha", x.time || "", x.prio ? "★" : ""].filter(Boolean).join(" · ")}</small></span></button>`).join("") || `<div class="card empty">No tienes tareas pendientes.</div>`}</div>`, () => {
       $("sheetBody").querySelector(".t3-pick").onclick = async (e) => {
         const b = e.target.closest("[data-toptoggle]"); if (!b) return; const x = tasks.find((y) => y.id === b.dataset.toptoggle); if (!x) return;
@@ -1856,8 +1919,8 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
   }
   // ---------- command palette (Ctrl/⌘+K or the center button) ----------
   function paletteSheet() {
-    const ACTS = [["Nuevo recordatorio", "🔔", avisoSheet], ["Nuevo evento", "📅", () => eventSheet({ due: calSel || today() })], ["Escribir mi semana", "✍️", bulkSheet], ["Nuevo día importante", "⭐", () => diaSheet(null)], ["Nueva lista", "🗂", () => listSheet(null)], ["Nuevo hábito", "🔥", () => habitSheet(null)], ["Modo foco", "⏱", focusSheet], ["Mi horario", "🗓", horarioSheet], ["Tu semana", "📊", weekSheet], ["Apariencia", "🎨", themeSheet], ["Respaldo", "💾", backupSheet], ["Sincronizar", "🔄", syncSheet]];
-    openSheet("¿Qué quieres agregar?", `<div class="pal"><div class="pal-quick"><button type="button" data-pq="ev"><span>📅</span>Evento</button><button type="button" data-pq="dia"><span>⭐</span>Fecha</button><button type="button" data-pq="bulk"><span>✍️</span>Mi semana</button></div><div class="srch">${svgI("search")}<input class="in" id="palIn" placeholder="Escribe una tarea o busca…" autocomplete="off"></div><div class="pal-res" id="palRes"></div><p class="muted pal-tip">Ej: “llamar a Ana mañana 5pm”, “pagar luz el 15 8am”. Entiendo fechas y horas.</p></div>`, () => {
+    const ACTS = [["Nuevo recordatorio", "🔔", avisoSheet], ["Nuevo evento", "📅", () => eventSheet({ due: calSel || today() })], ["Escribir mi semana", "✍️", bulkSheet], ["Nueva fecha", "⭐", () => diaSheet(null)], ["Nueva lista", "🗂", () => listSheet(null)], ["Nuevo hábito", "🔥", () => habitSheet(null)], ["Modo foco", "⏱", focusSheet], ["Mi horario", "🗓", horarioSheet], ["Tu semana", "📊", weekSheet], ["Apariencia", "🎨", themeSheet], ["Respaldo", "💾", backupSheet], ["Sincronizar", "🔄", syncSheet]];
+    openSheet("¿Qué quieres agregar?", `<div class="pal"><div class="pal-quick"><button type="button" data-pq="rec"><span>🔔</span>Recordatorio</button><button type="button" data-pq="ev"><span>📅</span>Evento</button><button type="button" data-pq="dia"><span>⭐</span>Fecha</button><button type="button" data-pq="lista"><span>🗂</span>Lista</button><button type="button" data-pq="hab"><span>🔥</span>Hábito</button><button type="button" data-pq="bulk"><span>✍️</span>Mi semana</button></div><div class="srch">${svgI("search")}<input class="in" id="palIn" aria-label="Tarea o búsqueda" placeholder="Escribe una tarea o busca…" autocomplete="off"></div><div class="pal-res" id="palRes"></div><p class="muted pal-tip">Ej: “llamar a Ana mañana 5pm”, “pagar luz el 15 8am”. Entiendo fechas y horas.</p></div>`, () => {
       let res = [];
       const run = () => {
         const raw = $("palIn").value.trim(), q = norm(raw); res = [];
@@ -1871,7 +1934,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
         }
         $("palRes").innerHTML = res.slice(0, 18).map((r, i) => `<button type="button" class="pal-row${i === 0 ? " first" : ""}" data-pal="${i}"><span class="pr-ic">${r.ic}</span><span><b>${esc(r.t)}</b><small>${esc(r.s)}</small></span></button>`).join("");
       };
-      $("sheetBody").querySelector(".pal-quick").onclick = (e) => { const b = e.target.closest("[data-pq]"); if (!b) return; ({ ev: () => eventSheet({ due: calSel || today() }), pago: pagoSheet, dia: () => diaSheet(null), bulk: bulkSheet })[b.dataset.pq](); };
+      $("sheetBody").querySelector(".pal-quick").onclick = (e) => { const b = e.target.closest("[data-pq]"); if (!b) return; ({ rec: avisoSheet, lista: () => listSheet(null), hab: () => habitSheet(null), ev: () => eventSheet({ due: view === "agenda" ? calSel : today() }), pago: pagoSheet, dia: () => diaSheet(null), bulk: bulkSheet })[b.dataset.pq](); };
       $("palIn").addEventListener("input", run);
       $("palIn").addEventListener("keydown", (e) => { if (e.key === "Enter" && res[0]) { e.preventDefault(); res[0].go(); } });
       $("palRes").addEventListener("click", (e) => { const b = e.target.closest("[data-pal]"); if (b && res[+b.dataset.pal]) res[+b.dataset.pal].go(); });
@@ -1933,7 +1996,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
   function diaSheet(id) {
     const x = id ? dias.find((d) => d.id === id) : { title: "", date: calSel || today(), yearly: true, kind: "cumple" };
     if (!x) return;
-    openSheet(id ? "Editar día importante" : "Nuevo día importante", `
+    openSheet(id ? "Editar fecha" : "Nueva fecha", `
       <div class="field"><label for="diT">Qué es</label><input class="in" id="diT" value="${esc(x.title)}" placeholder="Ej: Cumpleaños de mamá, Entrega de tesis"></div>
       <div class="field"><span class="lbl">Tipo</span>${segBtns("dik", Object.entries(KIND).map(([k, [e, n]]) => [k, `${e} ${n}`]), x.kind)}</div>
       <div class="field"><label for="diD">Fecha</label><input class="in" type="date" id="diD" value="${esc(x.date)}"></div>
@@ -2115,7 +2178,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     return `<div class="view agenda tlv">${agToolbar()}
       ${DI.map((x) => `<button type="button" class="dia-banner" data-dia="${esc(x.id)}">${KIND[x.kind] ? KIND[x.kind][0] : "⭐"} <b>${esc(x.title)}</b>${x.yearly && (x.kind === "cumple" || x.kind === "aniv") && x.date.slice(0, 4) < calSel.slice(0, 4) ? ` · ${+calSel.slice(0, 4) - +x.date.slice(0, 4)} años` : ""}</button>`).join("")}
       <div class="ag-stats"><span><b>${B.busy ? durTxt(B.busy) : "0 h"}</b> ocupado</span><span><b>${durTxt(B.free)}</b> libre</span>${nextGap ? `<span>Libre: <b>${fromMin(Math.max(nextGap[0], calSel === today() ? Math.ceil((new Date().getHours() * 60 + new Date().getMinutes()) / 15) * 15 : 0))}–${fromMin(nextGap[1])}</b></span>` : ""}</div>
-      ${untimed.length ? `<section class="tasks"><h3>Sin hora<span class="n">${untimed.length}</span></h3>${untimed.map(taskRow).join("")}</section>` : ""}
+      ${untimed.length ? `<section class="tasks"><h3>Sin hora<span class="n">${untimed.length}</span></h3>${untimed.map((x) => taskRow(x, true)).join("")}</section>` : ""}
       ${!eventsOn(calSel).length ? `<div class="card empty" style="padding:14px">No hay nada con hora este día.<br>Toca una hora abajo para agregar algo, o arma tu <button class="lnk" type="button" data-horario="1" style="margin:0">horario fijo →</button></div>` : ""}
       ${timeline([calSel])}
       <p class="ag-sub">Toca una hora vacía para agendar algo${innerWidth >= 960 ? " · arrastra un evento para cambiarle la hora" : ""}.</p></div>`;
@@ -2184,7 +2247,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
         <div class="row2" id="evUntilRow" hidden style="margin-top:6px"><label class="mini-l" for="evU">Hasta el</label><input class="in" type="date" id="evU" aria-label="Repetir hasta"></div></div>
       <div class="field"><span class="lbl">Avisarme</span>${segBtns("evrm", REMIND, "10")}</div>
       <div class="field"><label for="evP">Lugar (opcional)</label><input class="in" id="evP" placeholder="Ej: Oficina, Zoom, Av. Larco 123"></div>
-      <div class="field"><span class="lbl">¿Es un pago? (opcional)</span><div class="row2"><input class="in" id="evM" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Monto, ej: 120"><select class="in" id="evMon"><option value="PEN">S/ soles</option><option value="USD">US$ dólares</option></select></div></div>
+      <div class="field"><span class="lbl">¿Es un pago? (opcional)</span><div class="row2"><input class="in" id="evM" aria-label="Monto" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Monto, ej: 120"><select class="in" id="evMon"><option value="PEN">S/ soles</option><option value="USD">US$ dólares</option></select></div></div>
       </details>
       <p class="muted" id="evMsg" style="font-size:13px;margin:0"></p>
       <div class="actions"><button class="btn" type="button" id="evCancel">Cancelar</button><button class="btn primary" type="button" id="evSave">Agendar</button></div>`, () => {
@@ -2302,9 +2365,10 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
         return `<button class="day${d.getMonth() !== m ? " other" : ""}${s2 === t ? " today" : ""}${s2 === calSel ? " sel" : ""}${s2 < t ? " past" : ""}" type="button" data-sel="${s2}" style="--load:${Math.min(n, 4)}" aria-label="${d.getDate()} de ${MONTHS[d.getMonth()]}${n ? `, ${n} tareas` : ""}"><span class="dnum">${d.getDate()}${diasOn(s2).length ? `<i class="dmark" title="${esc(diasOn(s2).map((x) => x.title).join(", "))}">${KIND[diasOn(s2)[0].kind] ? KIND[diasOn(s2)[0].kind][0] : "⭐"}</i>` : ""}</span><span class="dots">${list.slice(0, 3).map((x) => `<i class="${x.monto ? "m" : x.time ? "e" : ""}"></i>`).join("")}${proj.length && n < 3 ? `<i class="r${proj.some((x) => x.monto) ? " m" : ""}"></i>` : ""}${hd ? `<i class="h"></i>` : ""}</span><span class="pvs">${pv}</span></button>`;
       }).join("")}</div></div>
       <div class="ag-day">
-      <section class="tasks"><h3>${cap1(DAYS[sd.getDay()])} ${sd.getDate()} de ${MONTHS[sd.getMonth()]}<span class="n">${dayTasks.length}</span><button class="lnk" type="button" data-dayview="${calSel}">Ver horario →</button></h3>
-        ${blocksOn(calSel).length ? `<div class="sch-list">${blocksOn(calSel).sort((a, b) => a.start.localeCompare(b.start)).map((b) => `<button type="button" class="sch" data-blk="${esc(b.id)}" style="--ec:${b.color}"><span class="sch-t"><b>${b.start}</b><small>${b.end}</small></span><span class="sch-b"><b>${esc(b.title)}</b><small>Horario fijo${b.place ? " · " + esc(b.place) : ""}</small></span></button>`).join("")}</div>` : ""}
-        ${dayTasks.length ? dayTasks.map(taskRow).join("") : `<div class="card empty">Nada para este día. Lo que escribas abajo se guarda para el <b>${sd.getDate()} de ${MONTHS[sd.getMonth()]}</b>.</div>`}</section>
+      <section class="tasks"><h3>${cap1(DAYS[sd.getDay()])} ${sd.getDate()} de ${MONTHS[sd.getMonth()]}<span class="n">${dayTasks.length + blocksOn(calSel).length}</span><button class="lnk" type="button" data-dayview="${calSel}">Ver horario →</button></h3>
+        ${(() => {
+          const R = [...blocksOn(calSel).map((b) => ({ h: b.start, html: `<button type="button" class="filab" data-blk="${esc(b.id)}" data-bday="${calSel}" style="--ec:${b.color}"><i></i><span><b>${esc(b.title)}</b><small>${esc(b.place || "Horario fijo")}</small></span><span class="t-hr">${b.start}<small>${b.end}</small></span></button>` })), ...dayTasks.map((x) => ({ h: x.done ? "99" : x.time || "98", html: taskRow(x, true) }))].sort((a, b) => a.h.localeCompare(b.h));
+          return R.length ? `<div class="caja">${R.map((x) => x.html).join("")}</div>` : `<div class="card empty">Nada para este día. Lo que escribas abajo se guarda para el <b>${sd.getDate()} de ${MONTHS[sd.getMonth()]}</b>.</div>`; })()}</section>
       ${dayHabs.length ? `<section style="display:grid;gap:10px"><h3>Hábitos ese día</h3><div class="hab-strip">${dayHabs.map((h) => { const on = doneOn(h, calSel); return `<button class="hab-bub${on ? " on" : ""}" type="button" data-hab="${esc(h.id)}" data-day="${calSel}" style="--hc:${h.color}" ${calSel > today() ? "disabled" : ""}><span class="c">${esc(h.emoji)}</span><span>${esc(h.name)}</span></button>`; }).join("")}</div></section>` : ""}
       ${upcoming.length ? `<section class="tasks"><h3>Próximos 7 días<span class="n">${upcoming.length}</span></h3>${upcoming.map(taskRow).join("")}</section>` : ""}
       </div>
@@ -2349,7 +2413,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     const nm = (ls.get("foco-name", "") || userName).trim();
     const nice2 = nm ? nm.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (a, b, c) => b + c.toUpperCase()) : "";
     $("hello").textContent = (h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches") + (nice2 ? ", " + nice2 : "");
-    $("qaIn").placeholder = view === "fechas" ? "Fecha: “cumpleaños de Ana el 20/12”" : view === "listas" && openList && listOf(openList) ? `Agregar a ${listOf(openList).name}…` : view === "agenda" ? `Agregar para el ${parseYmd(calSel).getDate()}…` : innerWidth < 700 ? "Ej: pagar luz mañana 6pm" : "Nueva tarea: “pagar luz mañana 6pm #casa !”";
+    $("qaIn").placeholder = view === "fechas" ? "Ej: cumple de Ana el 20/12" : view === "listas" && openList && listOf(openList) ? `Agregar a ${listOf(openList).name}…` : view === "agenda" ? `Agregar para el ${parseYmd(calSel).getDate()}…` : innerWidth < 700 ? "Ej: pagar luz mañana 6pm" : "Nueva tarea: “pagar luz mañana 6pm #casa !”";
   }
 
   // ---------- quick add ----------
@@ -2591,7 +2655,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     openSheet("Apariencia", `<div class="themes">${THEMES.map(([k, n, dsc, bg, sf, ac, ink]) => `<button class="th" type="button" data-themek="${k}" aria-pressed="${k === theme}" style="--tb:${sf};--ts:${bg};--ta:${ac};--ti:${ink}"><span class="sw"><i></i></span><span><b>${n}</b><br><small>${dsc}</small></span></button>`).join("")}</div>
       <div class="tgl-row"><span>Vista</span><div class="seg dens">${[["comoda", "Cómoda"], ["compacta", "Compacta"]].map(([k, n]) => `<button type="button" class="${density === k ? "on" : ""}" data-dens="${k}">${n}</button>`).join("")}</div></div>
       <div class="tgl-row"><span>Sonidos al completar</span><button class="tgl" type="button" role="switch" id="sndT" aria-checked="${sounds}" aria-label="Sonidos al completar"></button></div>
-      <div class="tgl-row"><span>Tu nombre</span><input class="in" id="nmIn" maxlength="24" placeholder="${esc(userName || "Cómo te llamo")}" value="${esc(ls.get("foco-name", ""))}" style="max-width:170px;padding:8px 10px"></div>
+      <div class="tgl-row"><span>Tu nombre</span><input class="in" id="nmIn" aria-label="Tu nombre" maxlength="24" placeholder="${esc(userName || "Cómo te llamo")}" value="${esc(ls.get("foco-name", ""))}" style="max-width:170px;padding:8px 10px"></div>
       <p class="muted" style="font-size:12.5px;margin:10px 2px 0">El tema y tu nombre se guardan en este dispositivo.</p>`, () => {
       $("nmIn").addEventListener("input", () => { ls.set("foco-name", $("nmIn").value.trim()); render(true); });
       $("sheetBody").querySelector(".themes").onclick = (e) => { const b = e.target.closest("[data-themek]"); if (b) setTheme(b.dataset.themek, e.clientX, e.clientY); };
@@ -2649,8 +2713,8 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
       <div class="field"${isTodo(x) ? "" : ' style="display:none"'}><span class="lbl">Lista</span>${segBtns("list", [["", "Ninguna"], ...lists.map((L) => [L.id, `${L.emoji} ${esc(L.name)}`])], x.list || "")}</div>
       <div class="field"><span class="lbl">Prioridad</span>${segBtns("prio", [["0", "Normal"], ["1", "★ Importante"], ["2", "🔥 Urgente"]], x.urg ? "2" : x.prio ? "1" : "0")}</div>
       <div class="field"><span class="lbl">Repetir</span>${segBtns("rep", [["", "No"], ["diaria", "Cada día"], ["laborables", "Lun a vie"], ["semanal", "Cada semana"], ["mensual", "Cada mes"]], x.rep || "")}</div>
-      <div class="field"><span class="lbl">Pasos</span><div class="subs" id="etSubs">${subsHtml()}</div><input class="in" id="etSubIn" placeholder="Agregar un paso y Enter"></div>
-      <div class="field"><span class="lbl">Monto (si es un pago)</span><div class="row2"><input class="in" id="etMonto" type="number" inputmode="decimal" step="0.01" min="0" value="${x.monto || ""}" placeholder="Ej: 120"><select class="in" id="etMon"><option value="PEN"${x.moneda !== "USD" ? " selected" : ""}>S/ soles</option><option value="USD"${x.moneda === "USD" ? " selected" : ""}>US$ dólares</option></select></div></div>
+      <div class="field"><span class="lbl">Pasos</span><div class="subs" id="etSubs">${subsHtml()}</div><input class="in" id="etSubIn" aria-label="Agregar un paso" placeholder="Agregar un paso y Enter"></div>
+      <div class="field"><span class="lbl">Monto (si es un pago)</span><div class="row2"><input class="in" id="etMonto" aria-label="Monto" type="number" inputmode="decimal" step="0.01" min="0" value="${x.monto || ""}" placeholder="Ej: 120"><select class="in" id="etMon"><option value="PEN"${x.moneda !== "USD" ? " selected" : ""}>S/ soles</option><option value="USD"${x.moneda === "USD" ? " selected" : ""}>US$ dólares</option></select></div></div>
       <div class="field"><label for="etPlace">Lugar</label><input class="in" id="etPlace" value="${esc(x.place || "")}" placeholder="Opcional"></div>
       <div class="field"><span class="lbl">Avisarme</span>${segBtns("rem", REMIND, String(x.remind ?? 10))}</div>
       <div class="field"><label for="etNotes">Notas</label><textarea class="in" id="etNotes">${esc(x.notes || "")}</textarea></div>
@@ -2806,7 +2870,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     openSheet("Respaldo", `<p class="muted" style="margin-top:0;font-size:14px;color:var(--ink)">Guarda una copia de todo: ${lists.length} listas, ${tasks.length} tareas y ${habits.length} hábitos con sus rachas.</p>
       <button class="btn primary wide" type="button" id="bkDown" style="width:100%">Descargar respaldo</button>
       <h4 class="sheet-sub">Restaurar</h4><p class="muted" style="margin:0 0 8px;font-size:13px">Elige un archivo de respaldo de FOCO (.json). Reemplaza todo lo que tienes ahora.</p>
-      <input type="file" id="bkFile" accept=".json,application/json" class="in"><p class="muted" id="bkMsg" style="font-size:13px"></p>
+      <label class="btn archivo">Elegir archivo<input type="file" id="bkFile" accept=".json,application/json"></label><p class="muted" id="bkMsg" style="font-size:13px"></p>
       ${(() => { try { const o = JSON.parse(localStorage.getItem("foco-pre-restore") || "null"); return o && o.docs ? `<button class="btn wide" type="button" id="bkUndo" style="width:100%">Volver a mis datos de antes de restaurar <small>(${esc(new Date(o.fecha).toLocaleDateString("es-PE", { day: "numeric", month: "short" }))})</small></button>` : ""; } catch (e) { return ""; } })()}`, () => {
       if ($("bkUndo")) $("bkUndo").onclick = async () => {
         if ($("bkUndo").dataset.armed !== "1") { $("bkUndo").dataset.armed = "1"; $("bkUndo").textContent = "¿Seguro? Toca otra vez para volver"; return; }
@@ -3457,7 +3521,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     const sbs = !window.claude ? getSb() : null;
     if (!db && sbs) { db = remoteDb({ bin: "sb:" + sbs.uid, sb: true }); id = "sync"; }
     else if (!db && !window.claude && getJb()) { db = remoteDb(getJb()); id = "sync"; }
-    if (!db || !id) { store = localStore(); if (!window.claude) setSync("local", "Solo este equipo · sincronizar"); return; }
+    if (!db || !id) { store = localStore(); renderTabs(); if (!window.claude) setSync("local", "Solo este equipo · sincronizar"); return; }
     const col = db.collection("data/users/" + id);
     const timerT = setTimeout(() => setSync("err", "Sin conexión"), 10000);
     col.onSnapshot((snap) => {
@@ -3627,7 +3691,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
   document.addEventListener("click", async (e) => {
     const t = e.target.closest("button"); if (!t || !$("app").contains(t) || !store) return;
     const d = t.dataset;
-    if (d.view) { if (!$("sheet").hidden) closeSheet(); return go(d.view); }
+    if (d.view) { if (!$("sheet").hidden) closeSheet(); if (d.view === "listas") openList = null; return go(d.view); }
     if (d.progress) return progressSheet();
     if (d.jump) { const el = $(d.jump === "late" ? "secLate" : "secHabits"); if (el) el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); return; }
     if (d.palette) return paletteSheet();
@@ -3651,7 +3715,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     if (d.ics) return exportCalendar();
     if (d.newblk) return blockSheet(null);
     if (d.blk) return blockSheet(d.blk, d.bday || null);
-    if (d.newev) return eventSheet({ due: calSel });
+    if (d.newev) return eventSheet({ due: view === "agenda" ? calSel : today() });
     if (d.newpago) return pagoSheet();
     if (d.ev) { if (evMoved) { evMoved = false; return; } return editTask(d.ev); }
     if (d.pick) return pickSheet();
