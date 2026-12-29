@@ -2166,14 +2166,14 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     const soon = tasks.filter((x) => isTodo(x) && !x.done && x.due && x.due > t && x.due <= ymd(addDays(d, 3))).sort(sortTasks);
     const nodate = tasks.filter((x) => isTodo(x) && !x.done && !x.due && x.prio).sort(sortTasks);
     const tile = (at, ic, n) => `<button type="button" ${at}>${svgI(ic, 1.7)}${n}</button>`;
-    return `<div class="view ini"><div class="hoy-a"><div id="vvA">${vivoAhora()}</div>${misListas()}${misAvisos()}</div>
+    return `<div class="view ini"><div class="hoy-a"><div id="vvA">${vivoAhora()}</div>${misAvisos()}${misListas()}</div>
       <div class="hoy-b">${miAgenda()}${cierreCard()}
       <section class="pan ac3 mas6">${tile('data-focus="1"', "reloj", "Modo foco")}${tile('data-orden="1"', "orden", "Ordenar mi día")}${tile(`data-midia="1" aria-expanded="${verDia}"`, "listas", "Ver mi día")}${tile('data-view="habitos"', "habitos", S.hs.length ? `Hábitos, ${S.hDone} de ${S.hs.length}` : "Hábitos")}${tile('data-varias="1"', "varias", "Elegir varias")}${tile('data-cierre="1"', "check", "Cerrar el día")}</section>
       ${verDia ? `${topCard()}<section class="pan vivo" id="secLate"><div class="ph"><h3>Tu día${S.total ? `<small>${S.done} de ${S.total} hechas</small>` : ""}</h3><div class="sw2" role="group" aria-label="Cómo verlo">${[["lista", "Lista"], ["horas", "Horas"]].map(([k, l]) => `<button type="button" data-dia1="${k}" aria-pressed="${dia1 === k}">${l}</button>`).join("")}</div></div>${dia1 === "horas" ? vivoHtml(late) : diaLista(late)}</section><section class="pan">${moodRow()}</section>` : ""}
       ${S.hs.length ? `<section class="pan" id="secHabits"><div class="ph"><h3>Hábitos</h3><button class="lnk" type="button" data-view="habitos">${S.hDone} de ${S.hs.length} hoy</button></div><div class="hb-g">${S.hs.map(habitBubble).join("")}</div></section>` : ""}
     </div></div>`;
   }
-  // ---- inicio: primero las listas, después los recordatorios y la agenda ----
+  // ---- inicio: primero los recordatorios, después las listas y la agenda ----
   let verDia = false, hlSel = ls.get("foco-hlist", null);
   const diaTxt = (k) => { const n = daysTo(k), d = parseYmd(k); return n === 0 ? "Hoy" : n === 1 ? "Mañana" : `${cap1(DAYS[d.getDay()])} ${d.getDate()}${d.getMonth() !== new Date().getMonth() ? " de " + MONTHS[d.getMonth()] : ""}`; };
   const porRecordar = () => tasks.filter((x) => !x.done && x.due && !isEvento(x)).sort((a, b) => a.due.localeCompare(b.due) || (a.time || "99").localeCompare(b.time || "99") || sortTasks(a, b));
