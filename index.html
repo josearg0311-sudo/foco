@@ -1356,6 +1356,8 @@ button.ah-t{cursor:pointer}button.ah-t:focus-visible{outline:3px solid var(--apt
 .v-h{text-align:right;font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;color:var(--muted)}.via .mal .v-h{color:#ff9aa1}
 .via i{width:14px;height:14px;border-radius:50%;background:var(--c)}.via li:not(:last-child)::after{content:"";position:absolute;left:76px;top:calc(50% + 12px);height:calc(100% - 24px);width:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
 .v-t{all:unset;cursor:pointer;padding:8px 0;min-width:0}.v-t b,.v-t small{display:block;overflow:hidden;text-overflow:ellipsis}.v-t b{font-weight:600;font-size:16.5px;line-height:1.25}.v-t small{font-size:14px;color:var(--muted);white-space:nowrap}
+.cie{background:color-mix(in srgb,var(--accent) 15%,var(--bg))}.cie .atr-b{background:var(--accent);color:var(--bg)}
+.cie-f{padding:12px 0 14px;border-bottom:1px solid var(--line-2)}.cie-f b{display:block;font-size:16px}.cie-f small{color:var(--muted);font-size:13.5px}.cie-f .seg{margin-top:9px;flex-wrap:wrap}.cie-f:last-of-type{margin-bottom:14px}
 .v-t:focus-visible,.atr-t:focus-visible{outline:2px solid var(--accent);border-radius:8px}
 .hb2{display:flex;flex-wrap:wrap;gap:10px}.hb2 button{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 16px 0 7px;border:0;border-radius:24px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font:600 15.5px var(--font);cursor:pointer;max-width:100%}
 .hb-e{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 9%,transparent);font-size:18px;flex:none}.hb-e svg{width:18px;height:18px}.hb2 small{font-size:13px;font-weight:500;opacity:.8}
@@ -1832,6 +1834,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
       ${P.late.length ? `<div class="atr"><button type="button" class="atr-t" data-view="avisos"><b>${P.late.length === 1 ? "1 tarea atrasada" : `${P.late.length} tareas atrasadas`}</b><small>${esc(P.late.slice(0, 2).map((x) => x.title).join(", "))}${P.late.length > 2 ? "…" : ""}</small></button><button type="button" class="atr-b" data-traer="1">Pasar a hoy</button></div>` : ""}
       ${N.length ? `<section><div class="h2-h"><h3>Lo que sigue</h3><button class="lnk" type="button" data-goag="dia">Ver agenda</button></div><ul class="via">${N.map(fila).join("")}</ul>${P.sig.length > N.length ? `<button class="pie" type="button" data-goag="dia">Ver ${P.sig.length - N.length} más</button>` : ""}</section>`
         : P.a ? `<p class="h2-n">Después de esto no tienes nada más para hoy.</p>` : ""}
+      ${cierreCard(S)}
       </div><div class="hoy-b">
       <section id="secHabits"><div class="h2-h"><h3>Hábitos</h3><button class="lnk" type="button" ${habits.length ? 'data-view="habitos">Ver mi racha' : 'data-newhab="1">Crear el mío'}</button></div>
       ${habits.length ? (S.hs.length ? `<div class="hb2">${S.hs.map((h) => { const on = doneOn(h, t), n = streak(h); return `<button type="button" data-hab="${esc(h.id)}" data-day="${t}" aria-pressed="${on}" style="--hc:${h.color}"><span class="hb-e">${on ? svgI("check", 3) : esc(h.emoji)}</span><span>${esc(h.name)}</span>${n > 1 ? `<small>${n} días</small>` : ""}</button>`; }).join("")}</div>` : `<p class="h2-n">Hoy no toca ningún hábito.</p>`)
@@ -1924,6 +1927,42 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
         const b = e.target.closest("[data-toptoggle]"); if (!b) return; const x = tasks.find((y) => y.id === b.dataset.toptoggle); if (!x) return;
         const on = x.top === t; if (!on && tasks.filter((y) => y.top === t && !y.done).length >= 3) return toast("Máximo 3: quita una primero");
         b.setAttribute("aria-pressed", String(!on)); buzz(8); await store.setTask({ ...x, top: on ? null : t });
+      };
+    });
+  }
+  // ======================= cerrar el día: nada queda suelto y mañana ya tiene su orden =======================
+  const porCerrar = () => tasks.filter((x) => isTodo(x) && !x.done && x.due && x.due <= today()).sort(sortTasks);
+  function cierreCard(S) {
+    if (new Date().getHours() < 18 || ls.get("foco-cierre", "") === today()) return "";
+    const n = porCerrar().length; if (!n && !S.total) return "";
+    return `<div class="atr cie"><button type="button" class="atr-t" data-cierre="1"><b>Cerrar el día</b><small>${n ? `${n === 1 ? "Queda 1 tarea" : `Quedan ${n} tareas`} por decidir` : "Todo hecho. Elige lo de mañana"}</small></button><button type="button" class="atr-b" data-cierre="1">Empezar</button></div>`;
+  }
+  function cierreSheet() {
+    const man = ymd(addDays(new Date(), 1));
+    const cuerpo = () => {
+      const S = todayStats(), L = porCerrar(), M = tasks.filter((x) => isTodo(x) && !x.done && (x.due === man || x.top === man)).sort((a, b) => (b.top === man) - (a.top === man) || sortTasks(a, b)).slice(0, 12), tops = M.filter((x) => x.top === man).length;
+      return `<p class="muted" style="margin:0 0 14px;font-size:15px">${S.done ? `Hoy completaste <b style="color:var(--ink)">${S.done} de ${S.total}</b>.` : "Hoy no marcaste nada como hecho."} ${L.length ? "Decide qué haces con lo que quedó." : "No queda nada pendiente."}</p>
+        ${L.map((x) => `<div class="cie-f"><b>${esc(x.title)}</b>${x.due < today() ? `<small>Era para ${esc(nice(x.due)).toLowerCase()}</small>` : ""}<div class="seg"><button type="button" data-ci="hecha" data-id="${esc(x.id)}">Ya la hice</button><button type="button" data-ci="man" data-id="${esc(x.id)}">Mañana</button><button type="button" data-ci="sem" data-id="${esc(x.id)}">En una semana</button>${x.rep ? "" : `<button type="button" data-ci="sin" data-id="${esc(x.id)}">Sin fecha</button>`}</div></div>`).join("")}
+        ${L.length > 1 ? `<button type="button" class="btn" data-ci="todas" style="width:100%;margin-bottom:16px">Pasar las ${L.length} a mañana</button>` : ""}
+        ${M.length ? `<h3 style="margin:6px 0 4px;font-size:16px">Lo esencial de mañana</h3><p class="muted" style="margin:0 0 10px;font-size:14px">Marca hasta 3.${tops ? ` Llevas ${tops}.` : ""}</p><div class="t3-pick">${M.map((x) => `<button type="button" class="t3-opt" data-ci="top" data-id="${esc(x.id)}" aria-pressed="${x.top === man}"><span class="ck">${svgI("check", 3)}</span><span><b>${esc(x.title)}</b>${x.time ? `<small>${esc(x.time)}</small>` : ""}</span></button>`).join("")}</div>` : ""}
+        <div class="actions" style="margin-top:16px"><button type="button" class="btn primary" data-ci="fin"${L.length ? " disabled" : ""}>${L.length ? "Decide lo que falta" : "Terminar el día"}</button></div>`;
+    };
+    openSheet("Cerrar el día", `<div id="cieB">${cuerpo()}</div>`, () => {
+      let ocupado = false;
+      $("cieB").onclick = async (e) => {
+        const b = e.target.closest("[data-ci]"); if (!b || ocupado) return; const k = b.dataset.ci, x = tasks.find((y) => y.id === b.dataset.id);
+        if (k === "fin") { ls.set("foco-cierre", today()); closeSheet(); render(); return toast("Día cerrado. Descansa"); }
+        ocupado = true; buzz(8);
+        try {
+          if (k === "todas") for (const y of porCerrar()) await store.setTask({ ...y, due: man });
+          else if (!x) return;
+          else if (k === "hecha") await toggleTask(x.id);
+          else if (k === "man") await store.setTask({ ...x, due: man });
+          else if (k === "sem") await store.setTask({ ...x, due: ymd(addDays(new Date(), 7)) });
+          else if (k === "sin") await store.setTask({ ...x, due: null, time: null, end: null });
+          else if (k === "top") { const on = x.top === man; if (!on && tasks.filter((y) => y.top === man && !y.done).length >= 3) return toast("Máximo 3: quita una primero"); await store.setTask({ ...x, top: on ? null : man }); }
+        } finally { ocupado = false; }
+        const c = $("cieB"); if (c) c.innerHTML = cuerpo();
       };
     });
   }
@@ -3799,6 +3838,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     if (d.more) { const m = d.more; if (m === "week") return weekSheet(); if (m === "theme") return themeSheet(); if (m === "horario") return horarioSheet(); if (m === "search") return searchSheet(); if (m === "notif") { await setReminders(!notifOn); return moreSheet(); } if (m === "progress") return progressSheet(); if (m === "backup") return backupSheet(); if (m === "sync") return syncSheet(); if (m === "install") return installEvt ? doInstall() : installSheet(); }
     if (d.toggle) return toggleTask(d.toggle, t);
     if (d.enfoca) { if (!timer.running) { timer.task = d.enfoca === "0" ? null : d.enfoca; saveTimer(); } return focusSheet(); }
+    if (d.cierre) return cierreSheet();
     if (d.traer) { const old = atrasadas(); buzz(10); for (const x of old) await store.setTask({ ...x, due: today() }); return toast(old.length === 1 ? "La pasé a hoy" : `Pasé ${old.length} tareas a hoy`, async () => { for (const x of old) await store.setTask(x); }, 6000); }
     if (d.edit) return editTask(d.edit);
     if (d.prio) { const x = tasks.find((y) => y.id === d.prio); if (x) { buzz(6); await store.setTask({ ...x, prio: !x.prio, urg: false }); } return; }
