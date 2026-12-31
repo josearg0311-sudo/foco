@@ -1,6 +1,6 @@
 // FOCO: opens without internet and never leaves anyone stuck on an old version.
 // Data sync (JSONBin) always goes straight to the network.
-const CACHE = "foco-v56";
+const CACHE = "foco-v57";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192-n6.png", "icon-512-n6.png", "icon-maskable-512-n11.png", "icon-96-n6.png", "apple-touch-icon-n6.png", "favicon-48-n6.png", "favicon-32-n6.png", "icon-n6.svg", "letra/manrope.woff2", "letra/space-grotesk.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))); });
 self.addEventListener("activate", (e) => {
@@ -20,7 +20,12 @@ self.addEventListener("fetch", (e) => {
   e.waitUntil(net.catch(() => {}));
   e.respondWith(caches.open(CACHE).then((c) => c.match(key)).then((r) => r || net).catch(() => (nav ? caches.match("index.html").then((r) => r || Response.error()) : Response.error())));
 });
+// Avisos: llegan aunque la app esté cerrada.
+self.addEventListener("push", (e) => {
+  let o = {}; try { o = e.data.json(); } catch (x) {}
+  e.waitUntil(self.registration.showNotification(String(o.t || "FOCO"), { body: String(o.b || ""), icon: "icon-192-n6.png", badge: "favicon-48-n6.png", tag: "foco-" + (o.k || "x"), lang: "es", vibrate: [120, 60, 120] }));
+});
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => { for (const c of cs) if ("focus" in c) return c.focus(); return self.clients.openWindow("./"); }));
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => { for (const c of cs) if (c.url.startsWith(self.registration.scope) && "focus" in c) return c.focus(); return self.clients.openWindow("./"); }));
 });

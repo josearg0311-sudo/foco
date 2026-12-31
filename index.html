@@ -1068,6 +1068,7 @@ h3 { font-size: 15px; letter-spacing: -.01em; }
 :is(#_,html) .gaps::-webkit-scrollbar{display:none!important}
 :is(#_,html) .gaps small{flex:none!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important;color:var(--muted)!important;width:auto!important}
 :is(#_,html) .gap{flex:none!important;border:0!important;background:var(--tono)!important;box-shadow:none!important;font-weight:600!important}
+a.v-t{color:inherit;text-decoration:none;display:block}.otr{margin-top:14px}
 /* avisos cortos */
 :is(#_,html) .gl{border:0!important;background:var(--surface)!important;box-shadow:none!important}
 :is(#_,html) .gl.bad{background:color-mix(in srgb,var(--red) 16%,var(--surface))!important;color:var(--ink)!important}
@@ -1764,7 +1765,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
   function viewAvisos() {
     const R = porRecordar(), t = today(), g = (x) => { const k = daysTo(x.due); return x.due < t ? "Atrasados" : k === 0 ? "Hoy" : k === 1 ? "Mañana" : k < 7 ? "Esta semana" : "Más adelante"; }, sf = tasks.filter((x) => isTodo(x) && !x.done && !x.due && x.prio).sort(sortTasks);
     return `<div class="view"><div class="lhead"><h2>Recordatorios</h2><button class="btn primary chico" type="button" data-newrec="1">+ Nuevo</button></div>
-      ${notifOn ? "" : `<button class="caja fila" type="button" data-more="notif"><span class="mi">${svgI("bell")}</span><span><b>Activa los avisos</b><small>FOCO te avisa mientras esté abierta o recién minimizada</small></span>${svgI("right")}</button>`}
+      ${notifOn ? "" : `<button class="caja fila" type="button" data-more="notif"><span class="mi">${svgI("bell")}</span><span><b>Activa los avisos</b><small>Te llegan aunque FOCO esté cerrada</small></span>${svgI("right")}</button>`}
       ${["Atrasados", "Hoy", "Mañana", "Esta semana", "Más adelante"].map((k) => { const A = R.filter((x) => g(x) === k); return A.length ? `<section class="blo"><h3 class="${k === "Atrasados" ? "late" : ""}">${k}<span class="n">${A.length}</span></h3><div class="caja">${A.map((x) => taskRow(x, k === "Hoy" || k === "Mañana")).join("")}</div></section>` : ""; }).join("")}
       ${sf.length ? `<section class="blo"><h3>Importantes sin fecha<span class="n">${sf.length}</span></h3><div class="caja">${sf.map((x) => taskRow(x)).join("")}</div></section>` : ""}
       ${R.length + sf.length ? "" : `<div class="caja"><p class="vac">No tienes nada por recordar. Crea uno y dime cuándo te aviso.</p></div>`}</div>`;
@@ -1832,6 +1833,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
       ${P.late.length ? `<div class="atr"><button type="button" class="atr-t" data-view="avisos"><b>${P.late.length === 1 ? "1 tarea atrasada" : `${P.late.length} tareas atrasadas`}</b><small>${esc(P.late.slice(0, 2).map((x) => x.title).join(", "))}${P.late.length > 2 ? "…" : ""}</small></button><button type="button" class="atr-b" data-traer="1">Pasar a hoy</button></div>` : ""}
       ${N.length ? `<section><div class="h2-h"><h3>Lo que sigue</h3><button class="lnk" type="button" data-goag="dia">Ver agenda</button></div><ul class="via">${N.map(fila).join("")}</ul>${P.sig.length > N.length ? `<button class="pie" type="button" data-goag="dia">Ver ${P.sig.length - N.length} más</button>` : ""}</section>`
         : P.a ? `<p class="h2-n">Después de esto no tienes nada más para hoy.</p>` : ""}
+      ${otrasApps()}
       </div><div class="hoy-b">
       <section id="secHabits"><div class="h2-h"><h3>Hábitos</h3><button class="lnk" type="button" ${habits.length ? 'data-view="habitos">Ver mi racha' : 'data-newhab="1">Crear el mío'}</button></div>
       ${habits.length ? (S.hs.length ? `<div class="hb2">${S.hs.map((h) => { const on = doneOn(h, t), n = streak(h); return `<button type="button" data-hab="${esc(h.id)}" data-day="${t}" aria-pressed="${on}" style="--hc:${h.color}"><span class="hb-e">${on ? svgI("check", 3) : esc(h.emoji)}</span><span>${esc(h.name)}</span>${n > 1 ? `<small>${n} días</small>` : ""}</button>`; }).join("")}</div>` : `<p class="h2-n">Hoy no toca ningún hábito.</p>`)
@@ -2920,7 +2922,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
       <button class="more-row" type="button" data-dias="1"><span class="mi">⭐</span><span><b>Días importantes</b><small>Cumpleaños, entregas, feriados con cuenta regresiva</small></span></button>
       <button class="more-row" type="button" data-more="horario"><span class="mi">🗓</span><span><b>Mi horario</b><small>Clases, trabajo y actividades fijas de la semana</small></span></button>
       <button class="more-row" type="button" data-more="search"><span class="mi">${svgI("search")}</span><span><b>Buscar</b><small>Encuentra cualquier tarea, nota o hábito</small></span></button>
-      <button class="more-row" type="button" data-more="notif"><span class="mi">${svgI("bell")}</span><span><b>Recordatorios ${notifOn ? "· activados" : ""}</b><small>${notifOn ? (notifPerm() === "granted" ? "Con notificaciones · toca para apagarlos" : notifPerm() === "denied" ? "Notificaciones bloqueadas: solo avisos dentro de FOCO" : "Solo avisos dentro de FOCO") : "Aviso antes y a la hora de tus tareas (con FOCO abierta)"}</small></span></button>
+      <button class="more-row" type="button" data-more="notif"><span class="mi">${svgI("bell")}</span><span><b>Recordatorios ${notifOn ? "· activados" : ""}</b><small>${notifOn ? (notifPerm() === "granted" ? (pushMine() ? "Llegan aunque FOCO esté cerrada · toca para apagarlos" : "Solo con FOCO abierta · entra con tu cuenta y actívalos otra vez") : notifPerm() === "denied" ? "Notificaciones bloqueadas: solo avisos dentro de FOCO" : "Solo avisos dentro de FOCO") : "Antes y a la hora de tus tareas, con la app cerrada"}</small></span></button>
       <button class="more-row" type="button" data-more="theme"><span class="mi">🎨</span><span><b>Apariencia</b><small>Cambia el tema de colores y los sonidos</small></span></button>
       <button class="more-row" type="button" data-more="progress"><span class="mi">🏅</span><span><b>Tu progreso</b><small>Nivel ${xpInfo().lvl} · logros desbloqueados</small></span></button>
       <button class="more-row" type="button" data-more="week"><span class="mi">${svgI("chart")}</span><span><b>Tu semana</b><small>Tareas, foco y hábitos de los últimos 7 días</small></span></button>
@@ -3194,8 +3196,9 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
       const iv = setInterval(paint2, 1000); paint2();
       $("syncNow").onclick = async () => { $("syncNow").textContent = "Sincronizando…"; buzz(8); try { if (syncInfo.now) await syncInfo.now(); } catch (e) {} setTimeout(() => { if ($("syncNow")) $("syncNow").textContent = "↻ Sincronizar ahora"; paint2(); }, 600); };
       // closing the session keeps everything on this device (also changes not uploaded yet)
-      $("sbOut").onclick = () => {
+      $("sbOut").onclick = async () => {
         if ($("sbOut").dataset.armed !== "1") { $("sbOut").dataset.armed = "1"; $("sbOut").textContent = "¿Seguro? Toca otra vez"; return; }
+          await pushOff(); puSet("foco-puente", null);
         try { const old = localStorage.getItem("foco-v1"); if (old) localStorage.setItem("foco-v1-antes-desconectar", old); localStorage.setItem("foco-v1", JSON.stringify({ lists, tasks, habits, focus: focusLog, mood: moodLog, blocks, dias })); }
         catch (e) { toast("No pude guardar una copia en este equipo. No cambié nada."); return; }
         sbAuth("logout", {}).catch(() => {});
@@ -3385,21 +3388,105 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     });
   }
 
+
+  // ---------- avisos con la app cerrada, y puente con tus otras apps (misma cuenta) ----------
+  const PU = { app: "foco", k: "foco-push", h: "", hp: "", ocu: false, otros: [], pagos: [], salen: [] };
+  const puGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }, puSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const pushOk = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  const pushIos = () => (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) && !(matchMedia("(display-mode: standalone)").matches || navigator.standalone === true);
+  const pushMine = () => { const s = getSb(), g = puGet(PU.k, null); return !!(s && g && g.uid === s.uid && pushOk() && Notification.permission === "granted"); };
+  const swReady = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, n) => setTimeout(() => n(new Error("sw")), 8000))]);
+  async function pushSub(crear) {
+    const g = await swReady(); let s = await g.pushManager.getSubscription(); if (!crear) return s;
+    const { llave } = await sb("GET", "/functions/v1/gym-avisar"), u = Uint8Array.from(atob(llave.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    if (s) { const a = s.options && s.options.applicationServerKey, b = a && new Uint8Array(a); if (!b || b.length !== u.length || b.some((v, i) => v !== u[i])) { await s.unsubscribe(); s = null; } }
+    return s || g.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u });
+  }
+  // sube la lista de avisos solo si cambió; el servidor mira la hora y los manda
+  async function pushUp(force) {
+    if (!pushMine() || PU.ocu && !force) return;
+    const s = (await pushSub(false)) || (await pushSub(true)), j = s.toJSON(), ag = pushAgenda().sort((a, b) => a[0] - b[0]).slice(0, 150), h = s.endpoint + JSON.stringify(ag);
+    if (!force && h === PU.h) return;
+    await sb("POST", "/rest/v1/gym_avisos?on_conflict=user_id,endpoint", { user_id: getSb().uid, endpoint: s.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, agenda: ag }, { Prefer: "resolution=merge-duplicates,return=minimal" }); PU.h = h;
+  }
+  // devuelve "" si quedaron activos, o la razón en palabras simples
+  async function pushOn() {
+    if (pushIos()) return "En iPhone los avisos funcionan con la app instalada: en Safari toca Compartir y «Agregar a inicio». Luego ábrela desde su ícono.";
+    if (!pushOk()) return "Este navegador no permite avisos. Prueba con Chrome.";
+    let p; try { p = await Notification.requestPermission(); } catch (e) { p = "denied"; }
+    if (p === "denied") return "Los avisos de FOCO están bloqueados. Ábrelos en los ajustes de tu celular: Notificaciones, FOCO.";
+    if (p !== "granted") return "Falta tu permiso. Toca otra vez y elige «Permitir».";
+    const s = getSb(); if (!s) return "Entra con tu cuenta en Sincronizar para que lleguen con la app cerrada.";
+    PU.ocu = true;
+    try { await pushSub(true); puSet(PU.k, { uid: s.uid }); await pushUp(true); return ""; }
+    catch (e) { puSet(PU.k, null); return e && e.status === 0 ? "No hay internet. Prueba cuando tengas señal." : e && e.status === 401 ? "Tu sesión venció. Entra otra vez a tu cuenta." : "Tu equipo no dejó activarlos. Prueba otra vez en un momento."; }
+    finally { PU.ocu = false; }
+  }
+  async function pushOff() {
+    puSet(PU.k, null); PU.h = ""; if (!pushOk()) return;
+    try { const s = await Promise.race([pushSub(false), new Promise((r) => setTimeout(() => r(null), 3000))]); if (!s) return; if (getSb()) await sb("DELETE", `/rest/v1/gym_avisos?user_id=eq.${getSb().uid}&endpoint=eq.${encodeURIComponent(s.endpoint)}`).catch(() => {}); await s.unsubscribe(); } catch (e) {}
+  }
+  async function pushTest() {
+    try { await pushUp(true); const s = await pushSub(false); if (!s) return "Actívalos otra vez."; await sb("POST", "/functions/v1/gym-avisar", { endpoint: s.endpoint, app: PU.app }); return "Te mandé uno de prueba. Llega en unos segundos."; }
+    catch (e) { return e && e.status === 429 ? "Espera unos segundos y prueba otra vez." : e && e.status === 0 ? "No hay internet. Prueba cuando tengas señal." : "No se pudo enviar. Apágalos y vuelve a activarlos."; }
+  }
+  const puDia = (n = 0, base = new Date()) => { const d = new Date(base); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const puSeg = (f, h) => Math.round(new Date(f + "T" + (h || "09:00") + ":00").getTime() / 1000);
+  // lo que viene en cada app: cada una publica lo suyo y lee lo de las demás
+  async function puSync() {
+    const s = getSb(); if (!s || PU.lee || !navigator.onLine) return; PU.lee = true;
+    try {
+      const mio = puMio(), h = s.uid + JSON.stringify(mio);
+      if (mio && h !== PU.hp) { await sb("POST", "/rest/v1/puente_proximos?on_conflict=user_id,app", { user_id: s.uid, app: PU.app, lista: mio, cambiado: new Date().toISOString() }, { Prefer: "resolution=merge-duplicates,return=minimal" }); PU.hp = h; }
+      while (PU.salen.length) { await sb("POST", "/rest/v1/puente_pagos?on_conflict=id", PU.salen[0], { Prefer: "resolution=ignore-duplicates,return=minimal" }); PU.salen.shift(); puSet("foco-puente-salen", PU.salen); }
+      const o = await sb("GET", "/rest/v1/puente_proximos?select=app,lista&app=neq." + PU.app), p = PU.app === "caja" ? await sb("GET", "/rest/v1/puente_pagos?select=id,datos,creado&para=eq.caja&tomado=is.null&order=creado&creado=gte." + puDia(-30)) : [];
+      const ant = JSON.stringify([PU.otros, PU.pagos]); PU.otros = Array.isArray(o) ? o : []; PU.pagos = Array.isArray(p) ? p : [];
+      if (JSON.stringify([PU.otros, PU.pagos]) !== ant) { puSet("foco-puente", { uid: s.uid, otros: PU.otros, pagos: PU.pagos }); puPinta(); }
+    } catch (e) {} finally { PU.lee = false; }
+  }
+  const puLista = (app) => { const x = PU.otros.find((y) => y.app === app); return (x && Array.isArray(x.lista) ? x.lista : []).filter((y) => y && typeof y.t === "string" && /^\d{4}-\d\d-\d\d$/.test(y.f)); };
+  { const s = getSb(), g = puGet("foco-puente", null); if (s && g && g.uid === s.uid) { PU.otros = g.otros || []; PU.pagos = g.pagos || []; } PU.salen = puGet("foco-puente-salen", []); }
+  const puTodo = () => { pushUp().catch(() => {}); puSync(); };
+  setTimeout(puTodo, 4000); setInterval(() => { if (document.visibilityState === "visible") puTodo(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(puTodo, 1500); else pushUp().catch(() => {}); });
+
+  function pushAgenda() {
+    const o = [], ya = Date.now() / 1000 + 30, pon = (seg, k, t, b) => { if (seg > ya && seg < ya + 40 * 86400) o.push([seg, String(k).slice(-20), String(t).slice(0, 80), String(b || "").slice(0, 200)]); };
+    for (const x of tasks) {
+      if (x.done || !x.due || x.remind === -1) continue;
+      if (!x.time) { if (isPago(x)) pon(puSeg(x.due), x.id, `Hoy vence: ${x.title}`, x.monto ? money(x.monto, x.moneda) : "Pago pendiente"); continue; }
+      const at = puSeg(x.due, x.time), l = x.remind ?? 10, sub = `${timeTxt(x)}${x.place ? " · " + x.place : ""}`;
+      if (l) pon(at - l * 60, x.id, `${l >= 1440 ? "Mañana" : l >= 60 ? `En ${l / 60} h` : `En ${l} min`}: ${x.title}`, sub);
+      pon(at, x.id, x.title, sub || "Es la hora");
+    }
+    for (const x of dias) { const on = nextOcc(x), n = KIND[x.kind] ? KIND[x.kind][0] + " " : ""; pon(puSeg(puDia(-1, parseYmd(on)), "09:00"), x.id, `${n}Mañana: ${x.title}`, "Día importante"); pon(puSeg(on, "08:00"), x.id, `${n}Hoy: ${x.title}`, "Día importante"); }
+    for (let i = 0; i < 10; i++) { const d = puDia(i); for (const b of blocksOn(d)) pon(puSeg(d, b.start) - 600, b.id + i, `En 10 min: ${b.title}`, `${b.start} a ${b.end}${b.place ? " · " + b.place : ""}`); }
+    return o;
+  }
+  const puMio = () => null;
+  const puPinta = () => { if (view === "hoy" && $("sheet").hidden !== false) render(true); };
+  const puDe = { credicero: ["CrediCero", "/PAPOTAS/consejero/", "#e6c47c"], caja: ["CAJA", "/caja/", "#4fc08d"], gym: ["Modo Bestia", "/gym/", "#c6ff3d"] };
+  function otrasApps() {
+    const t = today(), hasta = puDia(3), L = Object.keys(puDe).flatMap((a) => puLista(a).filter((x) => x.f <= hasta && (a === "gym" ? x.f === t : x.f >= puDia(-20))).map((x) => ({ a, x }))).sort((p, q) => (p.x.f < q.x.f ? -1 : 1)).slice(0, 5);
+    if (!L.length) return "";
+    return `<section class="otr"><div class="h2-h"><h3>De tus otras apps</h3></div><ul class="via">${L.map(({ a, x }) => { const n = daysTo(x.f); return `<li${n < 0 ? ' class="mal"' : ""} style="--c:${puDe[a][2]}"><span class="v-h">${n < 0 ? "Vencido" : n === 0 ? "Hoy" : n === 1 ? "Mañana" : `En ${n} días`}</span><i></i><a class="v-t" href="${puDe[a][1]}"><b>${esc(x.t)}</b><small>${x.m ? esc((x.mon || "S/") + " " + Number(x.m).toLocaleString("es-PE", { minimumFractionDigits: x.m % 1 ? 2 : 0, maximumFractionDigits: 2 })) + " · " : ""}${puDe[a][0]}</small></a></li>`; }).join("")}</ul></section>`;
+  }
+
   // ---------- reminders (tasks with a time) ----------
   let notifOn = ls.get("foco-notif", "0") === "1";
   const notifPerm = () => (!("Notification" in window) ? "none" : Notification.permission);
   async function setReminders(on) {
-    if (on && notifPerm() === "default") { try { await Notification.requestPermission(); } catch (e) {} }
-    notifOn = on; ls.set("foco-notif", on ? "1" : "0");
-    const P = notifPerm();
-    if (!on) toast("Recordatorios apagados");
-    else if (P === "granted") toast("Recordatorios activados 🔔 Te avisan mientras FOCO esté abierta o recién minimizada.");
-    else if (P === "denied") toast("Las notificaciones están bloqueadas en tu navegador. Te avisaré dentro de FOCO mientras esté abierta. Para permitirlas: ajustes del sitio → Notificaciones.");
-    else toast("Este navegador no muestra notificaciones. Te avisaré dentro de FOCO mientras esté abierta.");
+    if (!on) { notifOn = false; ls.set("foco-notif", "0"); await pushOff(); toast("Recordatorios apagados"); return; }
+    toast("Activando los avisos…");
+    const mal = await pushOn();
+    notifOn = true; ls.set("foco-notif", "1");
+    if (!mal) { toast("Avisos activados. Te llegan aunque FOCO esté cerrada."); pushTest(); }
+    else toast(notifPerm() === "granted" ? `${mal} Mientras tanto te aviso con FOCO abierta.` : mal, null, 9000);
     checkReminders();
   }
   async function notify(title, body, tag) {
     let shown = false;
+    if (pushMine()) return true;              // ya llega desde la nube: no se repite
     if ("Notification" in window && Notification.permission === "granted") {
       try { const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration()); if (reg) { await reg.showNotification(title, { body, tag, icon: "icon-192-n6.png", badge: "favicon-48-n6.png", vibrate: [120, 60, 120] }); shown = true; } } catch (e) {}
       if (!shown) { try { new Notification(title, { body, tag, icon: "icon-192-n6.png" }); shown = true; } catch (e) {} }
