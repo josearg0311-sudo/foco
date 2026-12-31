@@ -1068,7 +1068,6 @@ h3 { font-size: 15px; letter-spacing: -.01em; }
 :is(#_,html) .gaps::-webkit-scrollbar{display:none!important}
 :is(#_,html) .gaps small{flex:none!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important;color:var(--muted)!important;width:auto!important}
 :is(#_,html) .gap{flex:none!important;border:0!important;background:var(--tono)!important;box-shadow:none!important;font-weight:600!important}
-a.v-t{color:inherit;text-decoration:none;display:block}.otr{margin-top:14px}
 /* avisos cortos */
 :is(#_,html) .gl{border:0!important;background:var(--surface)!important;box-shadow:none!important}
 :is(#_,html) .gl.bad{background:color-mix(in srgb,var(--red) 16%,var(--surface))!important;color:var(--ink)!important}
@@ -1798,7 +1797,6 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
         <div class="dayinfo"><span class="date">${cap1(DAYS[d.getDay()])} ${d.getDate()} de ${MONTHS[d.getMonth()]}</span><b class="or-clock" id="orClock">${clockTxt()}</b><span class="msg">${esc(msg)}</span>
         <div class="pills"><span class="pill t">✓ ${S.tDone}/${S.due.length} tareas</span><span class="pill h">● ${S.hDone}/${S.hs.length} hábitos</span>${S.focus ? `<span class="pill f">⏱ ${S.focus} min foco</span>` : ""}</div></div>${ahoraS()}${ribbon(t)}</div>
       ${misAvisos()}
-      ${otrasApps()}
       ${misListas()}
       </div><div class="hoy-b">
       ${miAgenda()}
@@ -3164,7 +3162,7 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
       // closing the session keeps everything on this device (also changes not uploaded yet)
       $("sbOut").onclick = async () => {
         if ($("sbOut").dataset.armed !== "1") { $("sbOut").dataset.armed = "1"; $("sbOut").textContent = "¿Seguro? Toca otra vez"; return; }
-          await pushOff(); puSet("foco-puente", null);
+          await pushOff();
         try { const old = localStorage.getItem("foco-v1"); if (old) localStorage.setItem("foco-v1-antes-desconectar", old); localStorage.setItem("foco-v1", JSON.stringify({ lists, tasks, habits, focus: focusLog, mood: moodLog, blocks, dias })); }
         catch (e) { toast("No pude guardar una copia en este equipo. No cambié nada."); return; }
         sbAuth("logout", {}).catch(() => {});
@@ -3355,8 +3353,8 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
   }
 
 
-  // ---------- avisos con la app cerrada, y puente con tus otras apps (misma cuenta) ----------
-  const PU = { app: "foco", k: "foco-push", h: "", hp: "", ocu: false, otros: [], pagos: [], salen: [] };
+  // ---------- avisos con la app cerrada ----------
+  const PU = { app: "foco", k: "foco-push", h: "", ocu: false };
   const puGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }, puSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const pushOk = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   const pushIos = () => (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) && !(matchMedia("(display-mode: standalone)").matches || navigator.standalone === true);
@@ -3398,21 +3396,8 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
   }
   const puDia = (n = 0, base = new Date()) => { const d = new Date(base); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const puSeg = (f, h) => Math.round(new Date(f + "T" + (h || "09:00") + ":00").getTime() / 1000);
-  // lo que viene en cada app: cada una publica lo suyo y lee lo de las demás
-  async function puSync() {
-    const s = getSb(); if (!s || PU.lee || !navigator.onLine) return; PU.lee = true;
-    try {
-      const mio = puMio(), h = s.uid + JSON.stringify(mio);
-      if (mio && h !== PU.hp) { await sb("POST", "/rest/v1/puente_proximos?on_conflict=user_id,app", { user_id: s.uid, app: PU.app, lista: mio, cambiado: new Date().toISOString() }, { Prefer: "resolution=merge-duplicates,return=minimal" }); PU.hp = h; }
-      while (PU.salen.length) { await sb("POST", "/rest/v1/puente_pagos?on_conflict=id", PU.salen[0], { Prefer: "resolution=ignore-duplicates,return=minimal" }); PU.salen.shift(); puSet("foco-puente-salen", PU.salen); }
-      const o = await sb("GET", "/rest/v1/puente_proximos?select=app,lista&app=neq." + PU.app), p = PU.app === "caja" ? await sb("GET", "/rest/v1/puente_pagos?select=id,datos,creado&para=eq.caja&tomado=is.null&order=creado&creado=gte." + puDia(-30)) : [];
-      const ant = JSON.stringify([PU.otros, PU.pagos]); PU.otros = Array.isArray(o) ? o : []; PU.pagos = Array.isArray(p) ? p : [];
-      if (JSON.stringify([PU.otros, PU.pagos]) !== ant) { puSet("foco-puente", { uid: s.uid, otros: PU.otros, pagos: PU.pagos }); puPinta(); }
-    } catch (e) {} finally { PU.lee = false; }
-  }
-  const puLista = (app) => { const x = PU.otros.find((y) => y.app === app); return (x && Array.isArray(x.lista) ? x.lista : []).filter((y) => y && typeof y.t === "string" && /^\d{4}-\d\d-\d\d$/.test(y.f)); };
-  { const s = getSb(), g = puGet("foco-puente", null); if (s && g && g.uid === s.uid) { PU.otros = g.otros || []; PU.pagos = g.pagos || []; } PU.salen = puGet("foco-puente-salen", []); }
-  const puTodo = () => { pushUp().catch(() => {}); puSync(); };
+  ["foco-puente", "foco-puente-salen"].forEach((k) => puSet(k, null));
+  const puTodo = () => { pushUp().catch(() => {}); };
   setTimeout(puTodo, 4000); setInterval(() => { if (document.visibilityState === "visible") puTodo(); }, 60000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(puTodo, 1500); else pushUp().catch(() => {}); });
 
@@ -3428,14 +3413,6 @@ addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>{if(!v)sal(Mat
     for (const x of dias) { const on = nextOcc(x), n = KIND[x.kind] ? KIND[x.kind][0] + " " : ""; pon(puSeg(puDia(-1, parseYmd(on)), "09:00"), x.id, `${n}Mañana: ${x.title}`, "Día importante"); pon(puSeg(on, "08:00"), x.id, `${n}Hoy: ${x.title}`, "Día importante"); }
     for (let i = 0; i < 10; i++) { const d = puDia(i); for (const b of blocksOn(d)) pon(puSeg(d, b.start) - 600, b.id + i, `En 10 min: ${b.title}`, `${b.start} a ${b.end}${b.place ? " · " + b.place : ""}`); }
     return o;
-  }
-  const puMio = () => null;
-  const puPinta = () => { if (view === "hoy" && $("sheet").hidden !== false) render(true); };
-  const puDe = { credicero: ["CrediCero", "/PAPOTAS/consejero/", "#e6c47c"], caja: ["CAJA", "/caja/", "#4fc08d"], gym: ["Modo Bestia", "/gym/", "#c6ff3d"] };
-  function otrasApps() {
-    const t = today(), hasta = puDia(3), L = Object.keys(puDe).flatMap((a) => puLista(a).filter((x) => x.f <= hasta && (a === "gym" ? x.f === t : x.f >= puDia(-20))).map((x) => ({ a, x }))).sort((p, q) => (p.x.f < q.x.f ? -1 : 1)).slice(0, 5);
-    if (!L.length) return "";
-    return `<section class="otr"><div class="h2-h"><h3>De tus otras apps</h3></div><ul class="via">${L.map(({ a, x }) => { const n = daysTo(x.f); return `<li${n < 0 ? ' class="mal"' : ""} style="--c:${puDe[a][2]}"><span class="v-h">${n < 0 ? "Vencido" : n === 0 ? "Hoy" : n === 1 ? "Mañana" : `En ${n} días`}</span><i></i><a class="v-t" href="${puDe[a][1]}"><b>${esc(x.t)}</b><small>${x.m ? esc((x.mon || "S/") + " " + Number(x.m).toLocaleString("es-PE", { minimumFractionDigits: x.m % 1 ? 2 : 0, maximumFractionDigits: 2 })) + " · " : ""}${puDe[a][0]}</small></a></li>`; }).join("")}</ul></section>`;
   }
 
   // ---------- reminders (tasks with a time) ----------
